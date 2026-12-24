@@ -1,0 +1,97 @@
+{
+  "slug": "ninjatrader-trade-copier-multiple-accounts",
+  "category": "Indicator Guide",
+  "title": "Using a Trade Copier in NinjaTrader Without Costly Surprises",
+  "excerpt": "How a trade copier works, how to size each account, what to check in a prop firm's rules, and a setup routine that catches problems early.",
+  "seo": {
+    "title": "NinjaTrader Trade Copier: Multiple Account Guide",
+    "description": "How a trade copier works, how to size each account, what to check in a prop firm's rules, and a setup routine that catches problems early.",
+    "keywords": "trade copier, NinjaTrader trade copier, NinjaTrader 8 trade copier, copy trades multiple accounts, prop firm trade copier, free trade copier"
+  },
+  "sections": [
+    {
+      "heading": "What a trade copier does",
+      "blocks": [
+        {
+          "p": "You trade one account, usually called the main or leader. The copier watches it and sends matching orders to the accounts that follow. One click becomes a position in every account."
+        },
+        {
+          "p": "It saves work, and it multiplies everything. A good trade in five accounts pays five times. So does a bad one, and so does a mistake."
+        }
+      ]
+    },
+    {
+      "heading": "Every account gets its own fill",
+      "blocks": [
+        {
+          "p": "The orders are copies, but the fills are not. Each account's order reaches the market separately, so prices can differ by a tick or more, and the gap grows when the market is fast. If your average trade makes only a few ticks, some followers may lose money on trades where the main account broke even."
+        },
+        {
+          "p": "Compare average entry prices between the main account and the followers every week or so."
+        }
+      ]
+    },
+    {
+      "heading": "Size each account on its own",
+      "blocks": [
+        {
+          "p": "Accounts with different loss limits shouldn't trade the same size. Work out the size for each one from its remaining drawdown, not from the number in its name. A $50K evaluation with $700 of drawdown left is a $700 account for this purpose."
+        },
+        {
+          "p": "Good copiers let you set a ratio for each follower. Some also let a follower trade a different contract, so that an NQ trade in the main account becomes MNQ in a smaller one. Remember that NQ is ten times MNQ, and check the ratio with one trade."
+        }
+      ]
+    },
+    {
+      "heading": "Read the firm's rules first",
+      "blocks": [
+        {
+          "p": "Prop firms differ on copying, and they change their policies. Before you connect an evaluation or funded account, find the answers in the firm's current terms or ask its support team:"
+        },
+        {
+          "ul": [
+            "Is copying allowed between your own accounts? Is it allowed in funded accounts as well as evaluations?",
+            "How many accounts may you hold or copy to?",
+            "Does the firm support NinjaTrader, or require its own copier?",
+            "May you copy to or from accounts at another firm?",
+            "Are automated orders allowed at all?"
+          ]
+        },
+        {
+          "p": "Copying somebody else's trades is a separate matter from copying your own. Don't take silence in the rules as permission."
+        }
+      ]
+    },
+    {
+      "heading": "A safe setup routine",
+      "blocks": [
+        {
+          "ol": [
+            "Set it up with simulation accounts only.",
+            "Place a trade, move the stop, take a partial exit and close. Confirm each follower did the same.",
+            "Add one real follower at the smallest size.",
+            "Set a daily trade limit and a cutoff time.",
+            "At the end of each session, check that every account is flat. Don't assume it."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "The free FluxTrade copier",
+      "blocks": [
+        {
+          "p": "Our Trade Copier follows one main account with up to 50 others. Each follower has its own ratio and instrument. You can limit the number of trades per day, set a cutoff time after which new trades aren't copied, or turn copying off after a winning trade."
+        },
+        {
+          "p": "If you already have trades from an evaluation, the [free Trade Analyzer](/analyzer) checks them against a firm's rules."
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "heading": "Get the free indicator pack",
+    "description": "ORMS_ORB, Trade Copier and VWAP for NinjaTrader 8, in one download.",
+    "button": "Get free indicators",
+    "href": "/downloads/indicator-pack"
+  }
+}

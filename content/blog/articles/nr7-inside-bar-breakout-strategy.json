@@ -1,0 +1,83 @@
+{
+  "slug": "nr7-inside-bar-breakout-strategy",
+  "category": "Strategy Guide",
+  "title": "NR7 and Inside Bars: Trading the Compression Breakout",
+  "excerpt": "Quiet bars often come before busy ones. How to define compression with NR7 and inside bars, trade the breakout, and know when to cancel the setup.",
+  "seo": {
+    "title": "NR7 and Inside Bar Breakout Strategy for Futures",
+    "description": "Quiet bars often come before busy ones. How to define compression with NR7 and inside bars, trade the breakout, and know when to cancel the setup.",
+    "keywords": "NR7, NR7 strategy, inside bar strategy, compression breakout, volatility contraction, breakout trading futures, narrow range bar"
+  },
+  "sections": [
+    {
+      "heading": "The idea behind compression",
+      "blocks": [
+        {
+          "p": "Volatility tends to come in clusters. Quiet stretches are followed by active ones, and active ones die down again. A compression breakout waits for the market to go quiet, then trades the first push out of that quiet spell."
+        },
+        {
+          "p": "Compression says nothing about direction. It only suggests that a larger move may be coming, which is why the entry waits for price to choose a side."
+        }
+      ]
+    },
+    {
+      "heading": "Two ways to define it",
+      "blocks": [
+        {
+          "ul": [
+            "**NR7:** a bar with the narrowest high-to-low range of the last seven bars. Toby Crabel popularized the term in his 1990 book on short-term price patterns and opening range breakouts.",
+            "**Inside bar:** a bar whose high and low both sit within the previous bar."
+          ]
+        },
+        {
+          "p": "The two often overlap, but not always. An inside bar after one huge bar can still be wide, and an NR7 can poke outside the bar before it."
+        }
+      ]
+    },
+    {
+      "heading": "Trading the breakout",
+      "blocks": [
+        {
+          "ol": [
+            "Find a compression bar and mark its high and low.",
+            "Wait for a later bar to close beyond one of them, plus a small buffer.",
+            "Enter in that direction.",
+            "Put the stop just past the opposite side of the compression bar.",
+            "Cancel the setup if nothing happens within a few bars."
+          ]
+        },
+        {
+          "p": "The last step is easy to forget. A breakout ten bars later has little to do with the quiet bar you marked, so an expiry keeps old levels from triggering new trades."
+        }
+      ]
+    },
+    {
+      "heading": "Where it goes wrong",
+      "blocks": [
+        {
+          "p": "The narrow bar gives you a tight stop, which is attractive and also the main weakness. Ordinary noise can reach it. Tight stops also make costs matter more: if you risk 20 ticks, paying 4 ticks in commission and slippage takes a fifth of that amount every time you trade."
+        },
+        {
+          "p": "The other trouble spot is a market that is quiet because nothing is happening. At midday you can get one narrow bar after another, each breaking slightly and falling back. A time window or a trend filter helps. See [the best times to day trade Nasdaq futures](/blog/best-time-to-day-trade-nasdaq-futures)."
+        }
+      ]
+    },
+    {
+      "heading": "How Kraken trades it",
+      "blocks": [
+        {
+          "p": "Kraken is our automated compression breakout strategy, built for a 2-minute MNQ chart. By default it looks for the narrowest bar of the last 7 or an inside bar, needs a close 1 tick beyond it, and drops the setup after 3 bars. The stop goes 2 ticks past the other side of the compression bar."
+        },
+        {
+          "p": "You can change all of that, use a fixed stop, or aim for a move equal to the size of the compression bar. The published backtest uses different values from the defaults, and they are listed with it. The [Kraken settings reference](/strategy-settings?strategy=kraken) covers each one."
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "heading": "See Kraken's backtest",
+    "description": "Every trade in the published run, with the exact settings behind it. Backtests are hypothetical and don't predict future results.",
+    "button": "View the Kraken backtest",
+    "href": "/backtests/kraken"
+  }
+}

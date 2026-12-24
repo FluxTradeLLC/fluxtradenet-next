@@ -5,12 +5,12 @@ import { BlogContent } from "@/components/blog/BlogContent";
 import { SHARED_OPEN_GRAPH, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Prop Firm Trading Blog | FluxTrade",
+  title: "Futures Day Trading & Prop Firm Blog | FluxTrade",
   description:
-    "How prop firm evaluations work: trailing drawdowns, daily loss limits, and why traders fail them.",
+    "Guides to day trading Nasdaq futures: opening range, Renko and VWAP setups, position sizing, reading backtests, and prop firm rules.",
   keywords: [
     "trading blog",
-    "trading strategies",
+    "futures day trading",
     "prop firm trading",
     "trading education",
     "backtested strategies",
@@ -18,9 +18,9 @@ export const metadata: Metadata = {
   alternates: { canonical: `${SITE_URL}/blog` },
   openGraph: {
     ...SHARED_OPEN_GRAPH,
-    title: "FluxTrade Prop Firm Trading Blog",
+    title: "FluxTrade Futures Day Trading & Prop Firm Blog",
     description:
-      "How prop firm evaluations work, and why traders fail them.",
+      "Strategy, indicator and position sizing guides for futures day traders, and how prop firm rules work.",
     url: `${SITE_URL}/blog`,
   },
 };

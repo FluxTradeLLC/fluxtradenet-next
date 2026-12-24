@@ -1,0 +1,99 @@
+{
+  "slug": "how-to-read-a-trading-strategy-backtest",
+  "category": "Futures Basics",
+  "title": "How to Read a Trading Strategy Backtest (Including Ours)",
+  "excerpt": "Net profit is the least useful number on the page. What to look at instead, and the questions to ask before trusting any backtest.",
+  "seo": {
+    "title": "How to Read a Trading Strategy Backtest",
+    "description": "Net profit is the least useful number on the page. What to look at instead, and the questions to ask before trusting any backtest.",
+    "keywords": "backtesting, how to read a backtest, profit factor, max drawdown, win rate, overfitting, curve fitting, NinjaTrader backtest, automated futures trading"
+  },
+  "sections": [
+    {
+      "heading": "Start with the number of trades",
+      "blocks": [
+        {
+          "p": "A backtest with few trades tells you very little, however good it looks. Suppose a strategy won 60% of 20 trades. By chance alone, its true win rate could plausibly be anywhere from about 39% to 81%. With 200 trades, the same 60% narrows to roughly 53% to 67%."
+        },
+        {
+          "p": "This applies to our results as well. Some of our published runs cover a few months and only a small number of trades. Check the count before anything else, and treat a short run as an illustration of how the strategy behaves, not as proof of what it earns."
+        }
+      ]
+    },
+    {
+      "heading": "Win rate means nothing alone",
+      "blocks": [
+        {
+          "p": "A strategy can win 80% of the time and lose money, or win 35% and make it. What matters is the win rate next to the size of the wins and losses. The break-even win rate is the risk divided by the risk plus the reward."
+        },
+        {
+          "p": "With a 40-tick stop and an 80-tick target, that is 40 divided by 120, or 33%. Costs push it up. On one MNQ those are $20 and $40, and with $2 in costs per trade the break-even rate is about 37%."
+        }
+      ]
+    },
+    {
+      "heading": "The other numbers that matter",
+      "blocks": [
+        {
+          "ul": [
+            "**Profit factor:** gross profit divided by gross loss. Above 1 is profitable. A very high figure usually means a small sample or too much tuning, not a great strategy.",
+            "**Maximum drawdown:** the largest fall from a peak. Expect a worse one in live trading, and ask whether you would have kept going.",
+            "**Average trade:** net profit divided by trades. If it is only a tick or two per contract, small changes in fills can wipe it out.",
+            "**Largest winner:** take it out and look again. If the profit disappears, you were looking at one good trade."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Check the assumptions",
+      "blocks": [
+        {
+          "ul": [
+            "**Commission:** is it included, and at a rate you would pay?",
+            "**Slippage:** many backtests, including some of ours, assume none. One tick each way on MNQ is $1 per contract per trade.",
+            "**Position size:** profit from 20 contracts looks ten times better than from 2. Divide by the number of contracts before comparing.",
+            "**Fills:** when the stop and the target fall inside the same bar, the software has to guess which came first unless it uses finer data."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Overfitting: the quiet problem",
+      "blocks": [
+        {
+          "p": "Try enough combinations of settings and one of them will look excellent on past data by luck. The more filters and parameters a strategy has, the easier this becomes. Our strategies have a lot of settings, so the warning applies to them too."
+        },
+        {
+          "p": "To protect yourself, tune on one period and test on another you haven't touched. Then nudge each setting slightly. If changing a 40-tick stop to 38 ruins the result, it was never sturdy."
+        }
+      ]
+    },
+    {
+      "heading": "What to do next",
+      "blocks": [
+        {
+          "ol": [
+            "Rerun the backtest yourself, with your commission and some slippage.",
+            "Test a period that wasn't used to choose the settings.",
+            "Run it on a simulation account for several weeks and compare with a backtest of the same dates.",
+            "If you go live, start at the smallest size."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "The limit of all of this",
+      "blocks": [
+        {
+          "p": "Backtest results are hypothetical. They are prepared with hindsight, they involve no financial risk, and live results often differ sharply. A good backtest is a reason to keep testing. It isn't a forecast."
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "heading": "Practice on real numbers",
+    "description": "Open any of our published backtests, count the trades, and check the settings behind them.",
+    "button": "Explore the backtests",
+    "href": "/backtests/explorer"
+  }
+}

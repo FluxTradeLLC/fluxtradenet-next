@@ -1,0 +1,113 @@
+{
+  "slug": "best-time-to-day-trade-nasdaq-futures",
+  "category": "Futures Basics",
+  "title": "The Best Times to Day Trade Nasdaq Futures",
+  "excerpt": "Nasdaq futures trade almost around the clock, but the hours are not equal. What each part of the day is like, and how to find your own best window.",
+  "seo": {
+    "title": "Best Time to Day Trade NQ and MNQ Futures",
+    "description": "Nasdaq futures trade almost around the clock, but the hours are not equal. What each part of the day is like, and how to find your own best window.",
+    "keywords": "best time to trade NQ, best time to trade MNQ, futures trading hours, Nasdaq futures hours, day trading futures, when to trade futures"
+  },
+  "sections": [
+    {
+      "heading": "When Nasdaq futures trade",
+      "blocks": [
+        {
+          "p": "NQ and MNQ trade from Sunday at 6 p.m. to Friday at 5 p.m. Eastern, with a break from 5 to 6 p.m. each day. Holidays change the schedule, so check CME's calendar. Most of the volume comes while the U.S. stock market is open, 9:30 a.m. to 4 p.m."
+        }
+      ]
+    },
+    {
+      "heading": "The day in six parts (Eastern time)",
+      "blocks": [
+        {
+          "table": {
+            "head": [
+              "Time",
+              "What to expect"
+            ],
+            "rows": [
+              [
+                "6 p.m. to 8 a.m.",
+                "Thinner trading. Moves can be slow, then sudden on overseas news."
+              ],
+              [
+                "8 to 9:30 a.m.",
+                "Premarket. Many U.S. reports, including inflation and jobs, come out at 8:30."
+              ],
+              [
+                "9:30 to 11 a.m.",
+                "The busiest stretch for many day traders. High volume, fast moves, wide ranges."
+              ],
+              [
+                "11 a.m. to 1:30 p.m.",
+                "Often slower. Breakouts have less behind them."
+              ],
+              [
+                "1:30 to 3 p.m.",
+                "Activity can pick up again. Fed decisions come out at 2 p.m. on meeting days."
+              ],
+              [
+                "3 to 4 p.m.",
+                "Volume rises into the stock market close."
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Why the first 90 minutes get the attention",
+      "blocks": [
+        {
+          "p": "Orders that built up overnight reach the market together at 9:30. The result is volume and movement, and most day trading strategies need both. [Opening range breakouts](/blog/opening-range-breakout-futures) are built around it."
+        },
+        {
+          "p": "It is also the hardest time to trade by hand. Stops need more room, fills are worse, and a decision that takes five seconds may be five seconds too late. If you are new, watch it for a few weeks on a simulation account before trading it."
+        }
+      ]
+    },
+    {
+      "heading": "Know the news before you start",
+      "blocks": [
+        {
+          "p": "Check an economic calendar each morning. The ones that tend to move the Nasdaq most are the Consumer Price Index, the monthly jobs report and Federal Reserve decisions. Several other reports come out at 10 a.m., half an hour after the open."
+        },
+        {
+          "p": "Decide in advance whether you will be flat for them. Some prop firms restrict trading around major news, so check that rule too."
+        }
+      ]
+    },
+    {
+      "heading": "Find your own best window",
+      "blocks": [
+        {
+          "ol": [
+            "Export your last 100 or more trades.",
+            "Group them by the hour you entered.",
+            "For each hour, look at the number of trades, the average result and the worst day.",
+            "Drop the hours that lose money with a decent number of trades behind them.",
+            "Trade the smaller window for a month and compare."
+          ]
+        },
+        {
+          "p": "Be careful with hours that have only a handful of trades. One big winner can make 1 p.m. look like your best hour."
+        }
+      ]
+    },
+    {
+      "heading": "Setting a time window in a strategy",
+      "blocks": [
+        {
+          "p": "Cerberus, Hydra and Kraken each have a trade window setting, so entries only happen between the times you choose. Cerberus and Hydra can also skip days of the week. NinjaTrader's time zone setting matters here: make sure 9:30 on your chart is the New York open."
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "heading": "See results by session",
+    "description": "The backtest explorer shows when each published trade was entered. Backtests are hypothetical and don't predict future results.",
+    "button": "Explore the backtests",
+    "href": "/backtests/explorer"
+  }
+}

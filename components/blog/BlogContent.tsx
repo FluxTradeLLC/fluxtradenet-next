@@ -1,10 +1,17 @@
 import Link from "next/link";
 import { ContentPageLayout } from "@/components/layout/ContentPageLayout";
-import { blogPosts } from "@/lib/blog";
+import { articles as writtenArticles, blogPosts } from "@/lib/blog";
 import { contentCardClass } from "@/lib/content-ui";
 import { s } from "@/lib/strings";
 
 const articles = [
+  ...writtenArticles.map(({ slug, title, category, excerpt }) => ({
+    id: slug,
+    title,
+    category,
+    excerpt,
+    link: `/blog/${slug}`,
+  })),
   {
     id: 1,
     title: s("blog.articles.fluxTrident.title"),

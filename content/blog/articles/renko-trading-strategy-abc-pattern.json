@@ -1,0 +1,96 @@
+{
+  "slug": "renko-trading-strategy-abc-pattern",
+  "category": "Strategy Guide",
+  "title": "Renko Trading Strategy: The ABC Pullback Pattern",
+  "excerpt": "What Renko charts show, how to trade an ABC pullback on them, and why Renko backtests need extra care before you trust them.",
+  "seo": {
+    "title": "Renko Trading Strategy: The ABC Pullback Pattern",
+    "description": "What Renko charts show, how to trade an ABC pullback on them, and why Renko backtests need extra care before you trust them.",
+    "keywords": "renko trading strategy, renko charts, renko futures, unirenko, ABC pattern, pullback trading, NinjaTrader renko"
+  },
+  "sections": [
+    {
+      "heading": "What a Renko chart shows",
+      "blocks": [
+        {
+          "p": "A normal chart prints a bar every minute, or every five. A Renko chart prints a new bar, called a brick, only when price has moved a set distance. If the market sits still for ten minutes, nothing prints. If it runs, you may get several bricks in seconds."
+        },
+        {
+          "p": "That removes a lot of the small back-and-forth and makes trends and pullbacks easier to see. What you give up is time: two bricks of the same size may have taken five seconds and twenty minutes."
+        }
+      ]
+    },
+    {
+      "heading": "The ABC pullback",
+      "blocks": [
+        {
+          "p": "ABC is a trend continuation pattern with three legs:"
+        },
+        {
+          "ul": [
+            "**A, the impulse:** a run of bricks in one direction.",
+            "**B, the pullback:** a shorter run the other way that gives back only part of A.",
+            "**C, the resumption:** price turns back in the direction of A. This is the entry."
+          ]
+        },
+        {
+          "p": "For a long trade, the stop goes just below the low of B. If price gets there, the pullback was not a pullback and the idea is wrong."
+        }
+      ]
+    },
+    {
+      "heading": "Rules that make it testable",
+      "blocks": [
+        {
+          "p": "Most traders can spot an ABC afterwards. To trade it, you need numbers:"
+        },
+        {
+          "ul": [
+            "How many bricks A needs before it counts as a trend.",
+            "How many bricks B may last before it is a reversal instead.",
+            "How much of A the pullback may retrace.",
+            "How far into C you will still enter, so that you don't chase."
+          ]
+        },
+        {
+          "p": "Hydra, our automated Renko strategy, starts from at least 5 bars for A, 3 to 6 for B, and a retracement between 20% and 80% of A. It enters on the first or second bar of C. Those are starting values, not magic numbers."
+        }
+      ]
+    },
+    {
+      "heading": "Why Renko backtests can mislead",
+      "blocks": [
+        {
+          "p": "Many Renko bar types draw a brick's open where it looks tidy, not where a trade happened. A backtest that fills orders at that price is using one nobody could have got. Fast markets add to it, because a single burst can complete several bricks."
+        },
+        {
+          "p": "Before believing a Renko result, check three things:"
+        },
+        {
+          "ul": [
+            "Orders were filled from tick data and not from the bricks themselves. In NinjaTrader this is the High order fill resolution setting.",
+            "Commission is included, and slippage is either included or allowed for.",
+            "The strategy behaves the same way on a simulation account in live market conditions."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "How Hydra uses Renko",
+      "blocks": [
+        {
+          "p": "Hydra runs on a UniRenko chart of MNQ. UniRenko is a third-party bar type with separate settings for how far price must move to continue a trend and to reverse it. Hydra's listed series uses 7 ticks for trend, 12 for the open offset and 31 for reversal."
+        },
+        {
+          "p": "ABC is the default of 13 entry modes. Others include double pullbacks, breaks of market structure, double tops and bottoms, and fades of overextended runs. They are described in the [Hydra settings reference](/strategy-settings?strategy=hydra)."
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "heading": "See Hydra's backtest",
+    "description": "Every trade in the published run, with the exact settings behind it. Backtests are hypothetical and don't predict future results.",
+    "button": "View the Hydra backtest",
+    "href": "/backtests/hydra"
+  }
+}

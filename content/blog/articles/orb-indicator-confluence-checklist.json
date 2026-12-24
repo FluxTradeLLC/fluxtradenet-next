@@ -1,0 +1,112 @@
+{
+  "slug": "orb-indicator-confluence-checklist",
+  "category": "Indicator Guide",
+  "title": "How to Build a Confluence Checklist for Opening Range Trades",
+  "excerpt": "Which confluences are worth checking before an opening range trade, how many are too many, and how the free ORMS_ORB indicator tracks them for you.",
+  "seo": {
+    "title": "ORB Indicator for NinjaTrader 8: Confluence Checklist",
+    "description": "Which confluences are worth checking before an opening range trade, how many are too many, and how the free ORMS_ORB indicator tracks them for you.",
+    "keywords": "ORB indicator, opening range indicator, NinjaTrader 8 ORB indicator, trading confluence, trading checklist, premarket high low, previous day high low"
+  },
+  "sections": [
+    {
+      "heading": "Why use a checklist",
+      "blocks": [
+        {
+          "p": "The minutes after the open are fast, and it is easy to talk yourself into a trade. A checklist moves the thinking to before the bell. When the breakout comes, you count what is there and act on the answer."
+        },
+        {
+          "p": "It also makes your trading reviewable. \"It looked strong\" can't be checked afterwards. \"Four of six, and VWAP was against me\" can."
+        }
+      ]
+    },
+    {
+      "heading": "Start with the levels",
+      "blocks": [
+        {
+          "p": "Before the open, mark the prices other traders are likely to be watching:"
+        },
+        {
+          "ul": [
+            "Yesterday's high and low",
+            "The premarket high and low",
+            "The opening range high and low, once it is set"
+          ]
+        },
+        {
+          "p": "A breakout with open space ahead is a different trade from one that runs into yesterday's high eight ticks later."
+        }
+      ]
+    },
+    {
+      "heading": "Confluences that say different things",
+      "blocks": [
+        {
+          "p": "A confluence is an independent reason to take the trade. The key word is independent. Three momentum indicators that all read the same recent bars are closer to one reason than three. Pick from different groups:"
+        },
+        {
+          "table": {
+            "head": [
+              "Question",
+              "What to check"
+            ],
+            "rows": [
+              [
+                "Is the trend on my side?",
+                "Direction of the 15-minute and 1-hour bars, or price against VWAP"
+              ],
+              [
+                "Is anyone taking part?",
+                "Volume compared with recent bars"
+              ],
+              [
+                "Is the bar convincing?",
+                "A close near its extreme, with a small wick"
+              ],
+              [
+                "Is the market moving or chopping?",
+                "ADX or the Choppiness Index"
+              ],
+              [
+                "Does a related market agree?",
+                "ES confirming a move in NQ"
+              ],
+              [
+                "Am I late?",
+                "Distance already traveled from the level or from VWAP"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "heading": "How many you need",
+      "blocks": [
+        {
+          "p": "Four to six is enough for most people. If you need twelve to line up, you will rarely trade, and you will start waving some of them through. Decide which one or two are required and how many of the rest you want."
+        },
+        {
+          "p": "Then write down the count for every trade, including the ones you skip. After 50 or so, compare the results. If trades with five confluences do no better than trades with three, the extra ones aren't helping."
+        }
+      ]
+    },
+    {
+      "heading": "Doing it with ORMS_ORB",
+      "blocks": [
+        {
+          "p": "ORMS_ORB is a free NinjaTrader 8 indicator for manual trading. It draws yesterday's, premarket and opening range levels, and shows a box with each confluence and whether it is met. You choose which ones to use, which ones are required, and the minimum number or percentage you want."
+        },
+        {
+          "p": "It can also warn you when an entry looks like a chase. It doesn't place trades, and a full box isn't a promise that the trade works. If you would rather have the entries automated, [Cerberus](/blog/opening-range-breakout-futures) trades the opening range for you."
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "heading": "Get the free indicator pack",
+    "description": "ORMS_ORB, Trade Copier and VWAP for NinjaTrader 8, in one download.",
+    "button": "Get free indicators",
+    "href": "/downloads/indicator-pack"
+  }
+}

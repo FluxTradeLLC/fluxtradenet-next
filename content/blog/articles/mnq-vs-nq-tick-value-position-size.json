@@ -1,0 +1,124 @@
+{
+  "slug": "mnq-vs-nq-tick-value-position-size",
+  "category": "Futures Basics",
+  "title": "MNQ vs. NQ: Tick Values and How Many Contracts to Trade",
+  "excerpt": "What a tick is worth in MNQ, NQ, MES and ES, and a simple calculation for choosing how many contracts to trade.",
+  "seo": {
+    "title": "MNQ vs NQ: Tick Value and Position Size Explained",
+    "description": "What a tick is worth in MNQ, NQ, MES and ES, and a simple calculation for choosing how many contracts to trade.",
+    "keywords": "MNQ vs NQ, MNQ tick value, NQ tick value, MES tick value, ES tick value, futures position sizing, micro futures, how many contracts to trade"
+  },
+  "sections": [
+    {
+      "heading": "What each contract is worth",
+      "blocks": [
+        {
+          "p": "MNQ and NQ both follow the Nasdaq-100 and trade at nearly the same price. The difference is size: one NQ equals ten MNQ. MES and ES have the same relationship for the S&P 500."
+        },
+        {
+          "table": {
+            "head": [
+              "Contract",
+              "Index",
+              "Per point",
+              "Per tick (0.25)"
+            ],
+            "rows": [
+              [
+                "MNQ",
+                "Nasdaq-100",
+                "$2",
+                "$0.50"
+              ],
+              [
+                "NQ",
+                "Nasdaq-100",
+                "$20",
+                "$5.00"
+              ],
+              [
+                "MES",
+                "S&P 500",
+                "$5",
+                "$1.25"
+              ],
+              [
+                "ES",
+                "S&P 500",
+                "$50",
+                "$12.50"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "A 50-point move is routine in the Nasdaq. It is $100 on one MNQ and $1,000 on one NQ."
+        }
+      ]
+    },
+    {
+      "heading": "How to choose your size",
+      "blocks": [
+        {
+          "p": "Decide what you are willing to lose, then let the stop decide the contracts:"
+        },
+        {
+          "ol": [
+            "Choose the most you will lose on this trade, in dollars.",
+            "Measure the stop distance in ticks.",
+            "Multiply by the tick value to get the risk per contract.",
+            "Divide the first number by the third and round down."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "A worked example",
+      "blocks": [
+        {
+          "p": "You will risk $150 and the chart puts the stop 60 ticks away, which is 15 points."
+        },
+        {
+          "ul": [
+            "**MNQ:** 60 ticks at $0.50 is $30 per contract. $150 divided by $30 is 5 contracts.",
+            "**NQ:** 60 ticks at $5 is $300 per contract. That is already twice your limit, so the answer is zero."
+          ]
+        },
+        {
+          "p": "Zero is a useful answer. The mistake is to trade one NQ anyway and move the stop to 30 ticks to make the numbers fit. The market doesn't know what you can afford, and a stop in the wrong place just gets hit more often."
+        }
+      ]
+    },
+    {
+      "heading": "Why micros suit most smaller accounts",
+      "blocks": [
+        {
+          "p": "With five MNQ you can take part of the position off, or drop to four after a loss. With one NQ you are either in or out. Micros also let you keep a sensible stop on a small account."
+        },
+        {
+          "p": "The drawback is cost. Commission on a micro is lower per contract but higher compared with the size of the trade, so ten MNQ generally cost more to trade than one NQ. Check your broker's rates, since they vary."
+        }
+      ]
+    },
+    {
+      "heading": "In a prop firm account",
+      "blocks": [
+        {
+          "p": "Size from the drawdown, not the account name. A $50K evaluation with a $2,000 maximum drawdown is a $2,000 account in practice. Risking $150 a trade gives you about 13 straight losses. Risking $500 gives you four."
+        },
+        {
+          "p": "Firms also limit contracts, and many count ten micros as one standard contract. You can compare limits on the rules pages, such as [Topstep's](/analyzer/rules/topstep)."
+        },
+        {
+          "p": "Margin is a different question. It is what your broker requires to hold the position, and being able to open a trade doesn't mean the size is sensible."
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "heading": "Would your sizing have passed?",
+    "description": "Upload your NinjaTrader trades and check them against a prop firm's drawdown and contract limits. The basic result is free.",
+    "button": "Open the Trade Analyzer",
+    "href": "/analyzer"
+  }
+}

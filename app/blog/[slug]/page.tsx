@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { BlogArticle } from "@/components/blog/BlogArticle";
 import { blogPosts, getBlogPost } from "@/lib/blog";
 import { SHARED_OPEN_GRAPH, SITE_URL } from "@/lib/seo";
 
@@ -44,13 +45,11 @@ export default async function BlogPostPage({ params }: PageProps) {
     notFound();
   }
 
-  const PostContent = post.component;
-
   return (
     <>
       <Header />
       <main>
-        <PostContent />
+        {post.article ? <BlogArticle article={post.article} /> : <post.component />}
       </main>
       <Footer />
     </>

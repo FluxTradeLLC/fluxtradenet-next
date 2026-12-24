@@ -1,0 +1,82 @@
+{
+  "slug": "vwap-trading-strategy-futures",
+  "category": "Indicator Guide",
+  "title": "VWAP for Futures Day Traders: What It Tells You",
+  "excerpt": "How VWAP is calculated, three practical ways to use it on index futures, and why your VWAP may not match someone else's.",
+  "seo": {
+    "title": "VWAP Trading Strategy for Futures Day Traders",
+    "description": "How VWAP is calculated, three practical ways to use it on index futures, and why your VWAP may not match someone else's.",
+    "keywords": "VWAP, VWAP trading strategy, VWAP futures, VWAP indicator NinjaTrader, NinjaTrader 8 VWAP, volume weighted average price"
+  },
+  "sections": [
+    {
+      "heading": "What VWAP measures",
+      "blocks": [
+        {
+          "p": "VWAP stands for volume-weighted average price. It is the average price paid during the session, where a price that traded 5,000 contracts counts more than one that traded 50. The formula is total price times volume, divided by total volume."
+        },
+        {
+          "p": "Large orders are often judged against it. A fund buying below VWAP got a better price than the average buyer that day. That is why so many people watch the line, and why traders treat it as a rough fair value for the session."
+        }
+      ]
+    },
+    {
+      "heading": "Three ways to use it",
+      "blocks": [
+        {
+          "ul": [
+            "**As a bias.** Look for longs while price holds above VWAP and shorts while it holds below. If price keeps crossing the line, there is no clear bias, and that is useful to know too.",
+            "**As a pullback level.** In a trending session, price may come back to VWAP and turn. Wait for the turn instead of buying the touch.",
+            "**As a measure of stretch.** The further price is from VWAP, the later you are to the move. Buying a breakout far above it usually means a wide stop or a poor one."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "A line is not a signal",
+      "blocks": [
+        {
+          "p": "VWAP describes what has already traded, so it can't tell you what comes next. On a strong trend day price may not touch it for hours, and fading the move because it looks stretched can be expensive. On a sideways day price crosses it constantly, and treating every cross as a trade gets expensive in a different way."
+        },
+        {
+          "p": "It also slows down as the day goes on. Each new bar is a smaller share of the total volume, so an afternoon VWAP barely moves."
+        }
+      ]
+    },
+    {
+      "heading": "Why your VWAP looks different",
+      "blocks": [
+        {
+          "p": "Two traders can have different VWAP lines on the same contract. The usual reasons:"
+        },
+        {
+          "ul": [
+            "**Session start.** Index futures open at 6 p.m. Eastern the evening before. VWAP from there differs from one that starts at 9:30 a.m.",
+            "**Price used.** Some versions use the close of each bar, others the average of the high, low and close.",
+            "**Data.** Bar size and data provider both cause small differences."
+          ]
+        },
+        {
+          "p": "Pick one and keep it. If you compare levels with someone else, check the session first."
+        }
+      ]
+    },
+    {
+      "heading": "VWAP in NinjaTrader 8",
+      "blocks": [
+        {
+          "p": "NinjaTrader has a VWAP of its own in its Order Flow + tools, which are a paid feature, so check what your license includes. The VWAP in our free pack is a simple alternative. It resets each session, plots one line, and lets you choose whether to use the typical price."
+        },
+        {
+          "p": "ORMS_ORB, in the same pack, can use VWAP as one of its confluences. [This guide](/blog/orb-indicator-confluence-checklist) shows how."
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "heading": "Get the free indicator pack",
+    "description": "ORMS_ORB, Trade Copier and VWAP for NinjaTrader 8, in one download.",
+    "button": "Get free indicators",
+    "href": "/downloads/indicator-pack"
+  }
+}

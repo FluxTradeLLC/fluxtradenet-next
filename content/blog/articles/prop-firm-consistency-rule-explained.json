@@ -1,0 +1,124 @@
+{
+  "slug": "prop-firm-consistency-rule-explained",
+  "category": "Prop Firm Rules",
+  "title": "The Prop Firm Consistency Rule, Explained With Examples",
+  "excerpt": "You can hit the profit target and still not pass. How the consistency rule works, the math behind it, and how to keep one big day from slowing you down.",
+  "seo": {
+    "title": "Prop Firm Consistency Rule Explained With Examples",
+    "description": "You can hit the profit target and still not pass. How the consistency rule works, the math behind it, and how to keep one big day from slowing you down.",
+    "keywords": "prop firm consistency rule, consistency rule explained, best day rule, 50% consistency rule, futures prop firm rules, pass prop firm evaluation"
+  },
+  "sections": [
+    {
+      "heading": "What the rule says",
+      "blocks": [
+        {
+          "p": "A consistency rule limits how much of your profit may come from a single day. At a 50% limit, your best day can be no more than half of your total profit. Firms use it to filter out accounts that pass on one oversized trade."
+        },
+        {
+          "p": "Not every account has one. Some firms apply it to the evaluation, some to payouts, and some to both, often with different percentages."
+        }
+      ]
+    },
+    {
+      "heading": "The math",
+      "blocks": [
+        {
+          "p": "The usual formula is your best day divided by your total profit. Turned around, it gives the total you need:"
+        },
+        {
+          "p": "**Total needed = best day ÷ consistency limit**"
+        },
+        {
+          "p": "Say the profit target is $3,000 and your best day was $1,800:"
+        },
+        {
+          "table": {
+            "head": [
+              "Limit",
+              "Total profit needed",
+              "Beyond the $3,000 target"
+            ],
+            "rows": [
+              [
+                "50%",
+                "$3,600",
+                "$600"
+              ],
+              [
+                "40%",
+                "$4,500",
+                "$1,500"
+              ],
+              [
+                "30%",
+                "$6,000",
+                "$3,000"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "At 30%, one very good day has doubled the target."
+        }
+      ]
+    },
+    {
+      "heading": "Going over usually isn't a fail",
+      "blocks": [
+        {
+          "p": "In many evaluations, breaking the consistency limit doesn't end the account. You just can't pass until enough other profit has brought the percentage down. That still has a cost, because every extra day is another chance to hit the drawdown."
+        },
+        {
+          "p": "Firms differ on the details. Some need the best day to be under the limit and others allow exactly the limit, so read the wording."
+        }
+      ]
+    },
+    {
+      "heading": "How to stay inside it",
+      "blocks": [
+        {
+          "ul": [
+            "**Work out your daily ceiling first.** With a $3,000 target and a 40% limit, it is $1,200. Stay under that on your best day and the rule can't raise the target.",
+            "**Stop when you get there.** Leaving some profit behind is cheaper than needing another $1,500.",
+            "**Keep your size steady.** Doubling up on a good day is the most common way to create the problem.",
+            "**Don't force small days.** Consistency isn't a reason to trade when there is nothing to trade."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "If you already had the big day",
+      "blocks": [
+        {
+          "p": "Work out the new total with the formula and treat it as your target. Then keep trading your normal size. Raising it to get there faster can produce another oversized day, which moves the target again, or a loss that hits the [drawdown limit](/blog/prop-firm-drawdown-trap)."
+        }
+      ]
+    },
+    {
+      "heading": "Automated strategies and daily caps",
+      "blocks": [
+        {
+          "p": "A daily profit limit fits this rule well. Cerberus, Hydra and Kraken each have an optional Max Daily Profit setting that stops trading for the day once it is reached. By default it counts closed trades. Another setting includes the open trade and closes it at the limit."
+        },
+        {
+          "p": "Set the cap below your ceiling to leave room, since the last trade can carry you past it."
+        }
+      ]
+    },
+    {
+      "heading": "Check your firm's version",
+      "blocks": [
+        {
+          "p": "Limits change, so go by the firm's current rules. Our rules pages list the consistency limit for each evaluation, with a link to the source and the date we last checked. Start with [Topstep](/analyzer/rules/topstep) or [Lucid Trading](/analyzer/rules/lucid-trading), or let the analyzer apply the rule to your own trades."
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "heading": "Check your trades against the rule",
+    "description": "Upload a NinjaTrader export and see whether your best day would have held up a pass. The basic result is free.",
+    "button": "Open the Trade Analyzer",
+    "href": "/analyzer"
+  }
+}

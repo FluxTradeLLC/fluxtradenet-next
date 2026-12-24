@@ -1,0 +1,93 @@
+{
+  "slug": "opening-range-breakout-futures",
+  "category": "Strategy Guide",
+  "title": "Opening Range Breakout: Rules for Trading MNQ Futures",
+  "excerpt": "How the opening range breakout works on Nasdaq futures, where to put the stop, what to do when the breakout fails, and how Cerberus automates it.",
+  "seo": {
+    "title": "Opening Range Breakout Strategy for MNQ Futures",
+    "description": "How the opening range breakout works on Nasdaq futures, where to put the stop, what to do when the breakout fails, and how Cerberus automates it.",
+    "keywords": "opening range breakout, ORB strategy, ORB futures, MNQ strategy, NQ opening range, 5 minute opening range, failed breakout"
+  },
+  "sections": [
+    {
+      "heading": "What the opening range is",
+      "blocks": [
+        {
+          "p": "The opening range is the high and low made in the first few minutes after the stock market opens at 9:30 a.m. Eastern. Five, 15 and 30 minutes are the usual choices. Once that window ends, the two prices are fixed for the day, and an opening range breakout (ORB) trade is a bet that price keeps going after it leaves the range."
+        },
+        {
+          "p": "The appeal is that nothing is left to interpretation. You know both levels before you trade, and two people looking at the same chart draw the same lines."
+        }
+      ]
+    },
+    {
+      "heading": "The basic rules",
+      "blocks": [
+        {
+          "ol": [
+            "Mark the high and low of the opening window, for example 9:30 to 9:35.",
+            "Wait for a bar to close outside the range. A wick through the level doesn't count.",
+            "Enter in the direction of the close.",
+            "Place the stop, either beyond the other side of the range or at a fixed distance.",
+            "Set the target and the time you stop looking for trades before the open, not during it."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Check the size of the range first",
+      "blocks": [
+        {
+          "p": "The range decides your risk. Say MNQ makes a high of 30,060 and a low of 30,000. That is 60 points, and MNQ is worth $2 a point, so a stop on the far side of the range risks about $120 per contract. If the range is 150 points, the same trade risks $300."
+        },
+        {
+          "p": "You can trade fewer contracts, cap the stop at a maximum distance or skip the day. Taking the same number of contracts whatever the range is the option to avoid. Our guide to [MNQ and NQ tick values](/blog/mnq-vs-nq-tick-value-position-size) has the arithmetic."
+        }
+      ]
+    },
+    {
+      "heading": "When the breakout fails",
+      "blocks": [
+        {
+          "p": "Plenty of breakouts turn around. Price closes above the range, finds no buyers and falls back inside. Some traders take that failure as its own setup and trade back through the range, with the stop beyond the extreme of the failed move."
+        },
+        {
+          "p": "Breakouts and reversals want opposite conditions. A breakout needs the market to travel, while a reversal needs it to stay contained. Test them separately, because a combined result can hide the fact that only one of them is working."
+        }
+      ]
+    },
+    {
+      "heading": "Filters worth testing",
+      "blocks": [
+        {
+          "ul": [
+            "**Trend:** only take breakouts that agree with a moving average.",
+            "**Chop:** skip breakouts when price has been covering a lot of ground without getting anywhere.",
+            "**Strength:** require the close to clear the range by a set number of ticks.",
+            "**Time:** stop taking entries after a certain hour."
+          ]
+        },
+        {
+          "p": "Add one at a time. Each filter removes trades, and with enough of them you can make any past period look good. [How to read a backtest](/blog/how-to-read-a-trading-strategy-backtest) explains why that is a problem."
+        }
+      ]
+    },
+    {
+      "heading": "How Cerberus trades it",
+      "blocks": [
+        {
+          "p": "Cerberus is our automated opening range strategy for NinjaTrader 8, built for a 1-minute MNQ chart. By default it uses a 9:30 to 9:35 range and trades closes outside it. You can change the window, turn on reversal entries, or have it trade reversals only. The stop can be a fixed distance or sit just beyond the range, with a cap on how far away it may be."
+        },
+        {
+          "p": "It also has optional daily profit, loss and trade limits. The published backtest uses its own settings rather than the defaults, so read those alongside the results. Every option is explained in the [Cerberus settings reference](/strategy-settings?strategy=cerberus)."
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "heading": "See Cerberus's backtest",
+    "description": "Every trade in the published run, with the exact settings behind it. Backtests are hypothetical and don't predict future results.",
+    "button": "View the Cerberus backtest",
+    "href": "/backtests/cerberus"
+  }
+}

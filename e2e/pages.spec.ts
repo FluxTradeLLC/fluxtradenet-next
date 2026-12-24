@@ -116,9 +116,28 @@ test("the footer links to the sitemap and the blog, whose posts link to the anal
   const footer = page.getByRole("contentinfo");
   await expect(footer.getByRole("link", { name: "Sitemap" })).toHaveAttribute("href", "/sitemap.xml");
   await expect(footer.getByRole("link", { name: "Blog" })).toHaveAttribute("href", "/blog");
-  await expect(page.locator("main article")).toHaveCount(2);
+  await expect(page.locator("main article")).toHaveCount(12);
   await page.getByRole("article").filter({ hasText: "Drawdown Trap" }).getByRole("link").click();
   await expect(page.locator("main").getByRole("link", { name: /Trade Analyzer/ })).toHaveAttribute("href", "/analyzer");
+});
+
+test("every listed blog post is accessible, fits a phone and links to pages that exist", async ({ page, request }) => {
+  test.setTimeout(180_000);
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/blog");
+  const hrefs = (selector: string) =>
+    page.locator(selector).evaluateAll((links) => links.map((link) => link.getAttribute("href")!));
+  const links = new Set<string>();
+  for (const post of await hrefs("main article a")) {
+    await page.goto(post);
+    await expect(page.locator("h1")).toHaveCount(1);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow, post).toBeLessThanOrEqual(0);
+    const { violations } = await new AxeBuilder({ page }).include("main article").analyze();
+    expect(violations.map(({ id, nodes }) => `${post} ${id}: ${nodes[0].html}`)).toEqual([]);
+    for (const href of await hrefs("main article a")) links.add(href);
+  }
+  for (const href of links) expect((await request.get(href)).status(), href).toBe(200);
 });
 
 test("an evaluation without a rule file is not found", async ({ request }) => {
