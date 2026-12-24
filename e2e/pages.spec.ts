@@ -15,6 +15,9 @@ const PAGES = [
   "/analyzer/privacy",
   "/analyzer/terms",
   "/analyzer/disclaimer",
+  "/analyzer/rules/topstep",
+  "/analyzer/rules/lucid-trading",
+  "/analyzer/rules/bulenox",
   "/analyzer/rules/apex-50k-eod",
   "/analyzer/rules/topstep-50k",
   "/analyzer/rules/ftmo-futures-50k-pro",
@@ -69,8 +72,17 @@ test("the sitemap lists only working, indexable www pages", async ({ request }) 
     expect(url.startsWith(`${SITE}/`), url).toBe(true);
     const response = await request.get(url.slice(SITE.length));
     expect(response.status(), url).toBe(200);
-    expect(await response.text(), url).not.toMatch(/<meta name="robots" content="[^"]*noindex/);
+    const html = await response.text();
+    expect(html, url).not.toMatch(/<meta name="robots" content="[^"]*noindex/);
+    // Each page names the same address the sitemap does.
+    for (const pattern of [/<link rel="canonical" href="(.*?)"/, /<meta property="og:url" content="(.*?)"/]) {
+      expect(new URL(html.match(pattern)?.[1] ?? "about:blank").href, url).toBe(url);
+    }
+    expect(html, url).toContain(`<meta property="og:image" content="${SITE}/social-preview.png"`);
+    expect(html, url).toContain(`<meta name="twitter:image" content="${SITE}/social-preview.png"`);
   }
+  const image = await request.get("/social-preview.png");
+  expect(image.headers()["content-type"]).toBe("image/png");
   expect(await (await request.get("/robots.txt")).text()).toContain(`Sitemap: ${SITE}/sitemap.xml`);
 });
 
@@ -79,6 +91,34 @@ test("each rules page says how its source was checked", async ({ page }) => {
   await expect(page.getByText(/We read them on the firm's own rules page on \w+ \d+, \d{4}\./)).toBeVisible();
   await page.goto("/analyzer/rules/tradeify-50k-growth");
   await expect(page.getByText(/excerpts of the firm's own rules page on .*, but haven't read that page in full\./)).toBeVisible();
+});
+
+test("a firm's page lists its accounts, and each links back", async ({ page }) => {
+  await page.goto("/analyzer/rules/topstep");
+  const row = page.getByRole("row").filter({ has: page.getByRole("link", { name: "$50K Trading Combine", exact: true }) });
+  await expect(row).toContainText("$2,000, trailing each day's close");
+  await expect(row).toContainText("Best day at most 55%");
+  await row.getByRole("link").click();
+  await expect(page).toHaveURL(/topstep-50k$/);
+  await page.getByRole("link", { name: "Compare every Topstep account" }).click();
+  await expect(page).toHaveURL(/rules\/topstep$/);
+});
+
+test("an account's page dates its rules and says how similar accounts differ", async ({ page }) => {
+  await page.goto("/analyzer/rules/lucid-50k-flex-40");
+  await expect(page.getByText(/Rules last checked on \w+ \d+, \d{4}\./)).toBeVisible();
+  const other = page.getByRole("listitem").filter({ has: page.getByRole("link", { name: /LucidFlex, 50%/ }) });
+  await expect(other).toContainText("at most 40% of total profit (there: Best day at most 50% of total profit)");
+});
+
+test("the footer links to the sitemap and the blog, whose posts link to the analyzer", async ({ page }) => {
+  await page.goto("/blog");
+  const footer = page.getByRole("contentinfo");
+  await expect(footer.getByRole("link", { name: "Sitemap" })).toHaveAttribute("href", "/sitemap.xml");
+  await expect(footer.getByRole("link", { name: "Blog" })).toHaveAttribute("href", "/blog");
+  await expect(page.locator("main article")).toHaveCount(2);
+  await page.getByRole("article").filter({ hasText: "Drawdown Trap" }).getByRole("link").click();
+  await expect(page.locator("main").getByRole("link", { name: /Trade Analyzer/ })).toHaveAttribute("href", "/analyzer");
 });
 
 test("an evaluation without a rule file is not found", async ({ request }) => {

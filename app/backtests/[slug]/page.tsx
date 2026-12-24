@@ -8,6 +8,7 @@ import {
   slugToDisplayName,
 } from "@/lib/backtests";
 import { isHiddenBacktestSlug } from "@/lib/strategies";
+import { SHARED_OPEN_GRAPH, SITE_URL } from "@/lib/seo";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -32,10 +33,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `${displayName} — Backtest Results`,
     description: `View full backtest results for the ${displayName} strategy. Download CSV trade data and analyze performance.`,
+    alternates: { canonical: `${SITE_URL}/backtests/${slug}` },
     openGraph: {
+      ...SHARED_OPEN_GRAPH,
       title: `${displayName} Backtest Results — FluxTrade`,
       description: `Full backtest trade log for ${displayName}.`,
-      url: `https://fluxtrade.net/backtests/${slug}`,
+      url: `${SITE_URL}/backtests/${slug}`,
     },
   };
 }

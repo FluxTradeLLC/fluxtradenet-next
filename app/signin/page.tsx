@@ -3,14 +3,16 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { RedirectIfSignedIn } from "@/components/auth/RedirectIfSignedIn";
 import { SignInForm } from "@/components/auth/SignInForm";
+import { SHARED_OPEN_GRAPH, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Sign In — FluxTrade",
   description: "Sign in to your FluxTrade account to access automated strategies, indicators, and subscription settings.",
   openGraph: {
+    ...SHARED_OPEN_GRAPH,
     title: "Sign In — FluxTrade",
     description: "Sign in to your FluxTrade account.",
-    url: "https://fluxtrade.net/signin",
+    url: `${SITE_URL}/signin`,
   },
 };
 

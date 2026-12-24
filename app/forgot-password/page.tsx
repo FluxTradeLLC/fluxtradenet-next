@@ -3,15 +3,17 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { RedirectIfSignedIn } from "@/components/auth/RedirectIfSignedIn";
 import { ForgotPasswordForm } from "@/components/auth/ForgotPasswordForm";
+import { SHARED_OPEN_GRAPH, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Reset Password — FluxTrade",
   description:
     "Reset the password for your FluxTrade account with a verification code sent to your email.",
   openGraph: {
+    ...SHARED_OPEN_GRAPH,
     title: "Reset Password — FluxTrade",
     description: "Reset the password for your FluxTrade account.",
-    url: "https://fluxtrade.net/forgot-password",
+    url: `${SITE_URL}/forgot-password`,
   },
 };
 

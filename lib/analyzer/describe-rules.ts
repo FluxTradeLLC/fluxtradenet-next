@@ -18,7 +18,7 @@ function rolloverTime({ time, timeZone }: AccountRules["sessionRollover"]): stri
   return `${clock} ${timeZone.split("/").at(-1)!.replaceAll("_", " ")} time`;
 }
 
-const DAILY_BREACH: Record<NonNullable<AccountRules["dailyLossLimit"]>["onBreach"], string> = {
+export const DAILY_BREACH: Record<NonNullable<AccountRules["dailyLossLimit"]>["onBreach"], string> = {
   fail: "Breaking it fails the account.",
   pause: "Breaking it stops trading for the day, but doesn't fail the account.",
   failBelowStart:
@@ -29,7 +29,7 @@ const DAILY_BREACH: Record<NonNullable<AccountRules["dailyLossLimit"]>["onBreach
 export const bestDayLimit = ({ maxBestDayPercent, formula }: NonNullable<AccountRules["consistency"]>) =>
   `${formula === "bestDayBelowTotalProfit" ? "below" : "at most"} ${maxBestDayPercent}%`;
 
-const DRAWDOWN_NAMES: Record<AccountRules["drawdown"]["type"], string> = {
+export const DRAWDOWN_NAMES: Record<AccountRules["drawdown"]["type"], string> = {
   static: "fixed",
   endOfDayTrailing: "trailing each day's close",
   intradayTrailing: "trailing your highest open profit",

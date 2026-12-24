@@ -1,3 +1,4 @@
+import { AnalyzerLink } from "@/components/blog/AnalyzerLink";
 import {
   BlogPostShell,
 } from "@/components/blog/BlogPostShell";
@@ -83,6 +84,9 @@ export function BlogPostPropFirmHiddenCosts() {
                   <p className="mb-4 leading-relaxed text-muted">
                     {t.sections.trueCostCalculation.content}
                   </p>
+                  <AnalyzerLink>
+                    Before you pay for another attempt, see whether your recent trades would have passed.
+                  </AnalyzerLink>
 
                   <h2 className="mt-8 mb-4 text-xl font-bold text-white sm:text-2xl">
                     {t.sections.betterAlternatives.heading}

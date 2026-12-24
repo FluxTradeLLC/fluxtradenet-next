@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { BlogContent } from "@/components/blog/BlogContent";
+import { SHARED_OPEN_GRAPH, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Trading Strategy Blog & Educational Content",
+  title: "Prop Firm Trading Blog | FluxTrade",
   description:
-    "Learn trading strategies, understand prop firm challenges, and discover proven backtested approaches. Educational content covering Flux Trident, Flux Signal, Flux Pivot, and more.",
+    "How prop firm evaluations work: trailing drawdowns, daily loss limits, and why traders fail them.",
   keywords: [
     "trading blog",
     "trading strategies",
@@ -14,11 +15,13 @@ export const metadata: Metadata = {
     "trading education",
     "backtested strategies",
   ],
+  alternates: { canonical: `${SITE_URL}/blog` },
   openGraph: {
-    title: "FluxTrade Trading Strategy Blog",
+    ...SHARED_OPEN_GRAPH,
+    title: "FluxTrade Prop Firm Trading Blog",
     description:
-      "Educational trading content covering strategies, prop firms, and backtested approaches.",
-    url: "https://fluxtrade.net/blog",
+      "How prop firm evaluations work, and why traders fail them.",
+    url: `${SITE_URL}/blog`,
   },
 };
 

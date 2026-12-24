@@ -50,15 +50,25 @@ export function Section({ title, children }: { title: string; children: ReactNod
   );
 }
 
-type Props = { path: string; crumb: string; title: string; description: string; toolHref?: string; children: ReactNode };
+type Props = {
+  path: string;
+  crumb: string;
+  /** The page between this one and the analyzer, as [name, path]. */
+  parent?: [string, string];
+  title: string;
+  description: string;
+  toolHref?: string;
+  children: ReactNode;
+};
 
 /** The frame shared by every page about the analyzer. */
-export function InfoPage({ path, crumb, title, description, toolHref = "/analyzer", children }: Props) {
+export function InfoPage({ path, crumb, parent, title, description, toolHref = "/analyzer", children }: Props) {
   return (
     <>
       <JsonLd
         data={breadcrumbs([
           ["Trade Analyzer", "/analyzer"],
+          ...(parent ? [parent] : []),
           [crumb, path],
         ])}
       />

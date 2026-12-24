@@ -4,6 +4,7 @@ import { Inter } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import { AuthSessionMonitor } from "@/components/auth/AuthSessionMonitor";
 import { ClerkSessionSync } from "@/components/auth/ClerkSessionSync";
+import { PREVIEW_IMAGE, SHARED_OPEN_GRAPH, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const inter = Inter({
@@ -13,7 +14,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://fluxtrade.net"),
+  metadataBase: new URL(SITE_URL),
   title: "FluxTrade — Advanced Trading Software & Strategies",
   description:
     "Prop-firm friendly trading systems built for consistency, risk management, and discipline. Automated strategies and professional indicators for NinjaTrader.",
@@ -26,21 +27,18 @@ export const metadata: Metadata = {
     "backtested strategies",
   ],
   openGraph: {
+    ...SHARED_OPEN_GRAPH,
     title: "FluxTrade — Advanced Trading Software & Strategies",
     description:
       "Prop-firm friendly systems built for consistency, risk management, and discipline.",
-    url: "https://fluxtrade.net",
-    siteName: "FluxTrade",
-    images: [{ url: "/logo.png", width: 512, height: 512, alt: "FluxTrade" }],
-    locale: "en_US",
-    type: "website",
+    url: SITE_URL,
   },
   twitter: {
     card: "summary_large_image",
     title: "FluxTrade — Advanced Trading Software & Strategies",
     description:
       "Prop-firm friendly systems built for consistency, risk management, and discipline.",
-    images: ["/logo.png"],
+    images: [PREVIEW_IMAGE],
   },
 };
 

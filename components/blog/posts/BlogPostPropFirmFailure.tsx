@@ -1,3 +1,4 @@
+import { AnalyzerLink } from "@/components/blog/AnalyzerLink";
 import {
   BlogPostShell,
 } from "@/components/blog/BlogPostShell";
@@ -126,6 +127,9 @@ export function BlogPostPropFirmFailure() {
                   <p className="mb-4 leading-relaxed text-muted">
                     {t.sections.howToAvoidFailure.intro}
                   </p>
+                  <AnalyzerLink>
+                    It also helps to know which rule has been stopping you.
+                  </AnalyzerLink>
                   <ul className="mb-4 list-inside list-disc space-y-2 text-muted">
                     <li>
                       {t.sections.howToAvoidFailure.points.realisticExpectations}

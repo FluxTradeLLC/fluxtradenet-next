@@ -3,6 +3,25 @@ import type { Metadata } from "next";
 /** The address the site redirects to, so the one search engines should list. */
 export const SITE_URL = "https://www.fluxtrade.net";
 
+/** Shown in link previews. */
+export const PREVIEW_IMAGE = {
+  url: `${SITE_URL}/social-preview.png`,
+  width: 1200,
+  height: 630,
+  alt: "FluxTrade: automated strategies and indicators for NinjaTrader",
+};
+
+/**
+ * Spread this into every page's openGraph. Next.js replaces the layout's
+ * openGraph with the page's rather than merging them, which drops the image.
+ */
+export const SHARED_OPEN_GRAPH = {
+  siteName: "FluxTrade",
+  images: [PREVIEW_IMAGE],
+  locale: "en_US",
+  type: "website" as const,
+};
+
 type Page = {
   /** Starts with "/". */
   path: string;
@@ -14,13 +33,12 @@ type Page = {
 
 export function pageMetadata({ path, title, description, index = true }: Page): Metadata {
   const url = `${SITE_URL}${path}`;
-  const image = { url: `${SITE_URL}/logo.png`, width: 512, height: 512, alt: "FluxTrade" };
   return {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, siteName: "FluxTrade", images: [image], locale: "en_US", type: "website" },
-    twitter: { card: "summary", title, description, images: [image.url] },
+    openGraph: { ...SHARED_OPEN_GRAPH, title, description, url },
+    twitter: { card: "summary_large_image", title, description, images: [PREVIEW_IMAGE] },
     ...(index ? {} : { robots: { index: false, follow: true } }),
   };
 }

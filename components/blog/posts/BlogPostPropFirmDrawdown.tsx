@@ -1,3 +1,4 @@
+import { AnalyzerLink } from "@/components/blog/AnalyzerLink";
 import {
   BlogPostShell,
 } from "@/components/blog/BlogPostShell";
@@ -93,6 +94,9 @@ export function BlogPostPropFirmDrawdown() {
                   <p className="mb-4 leading-relaxed text-muted">
                     {t.sections.howToProtect.content}
                   </p>
+                  <AnalyzerLink>
+                    You can also replay trades you have already made against a firm&apos;s drawdown rules.
+                  </AnalyzerLink>
     </BlogPostShell>
   );
 }

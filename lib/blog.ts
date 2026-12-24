@@ -26,6 +26,12 @@ export type BlogPostEntry = {
   slug: string;
   seo: BlogSeo;
   component: ComponentType;
+  /**
+   * Listed posts are on the blog page and in the sitemap. The rest still open at
+   * their address: most are about strategies no longer offered, and
+   * prop-firm-hidden-costs has the firms' profit split wrong.
+   */
+  listed?: boolean;
 };
 
 export const blogPosts: BlogPostEntry[] = [
@@ -51,6 +57,7 @@ export const blogPosts: BlogPostEntry[] = [
   },
   {
     slug: "prop-firm-failure",
+    listed: true,
     seo: propFirmFailure.seo,
     component: BlogPostPropFirmFailure,
   },
@@ -61,6 +68,7 @@ export const blogPosts: BlogPostEntry[] = [
   },
   {
     slug: "prop-firm-drawdown-trap",
+    listed: true,
     seo: propFirmDrawdown.seo,
     component: BlogPostPropFirmDrawdown,
   },

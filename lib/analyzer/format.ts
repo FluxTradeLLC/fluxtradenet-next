@@ -22,6 +22,9 @@ export const formatDay = (day: string) => longDate.format(Date.parse(day));
 export const formatShortDay = (day: string) => shortDate.format(Date.parse(day));
 export const formatClock = (epochMs: number, timeZone: string) =>
   new Intl.DateTimeFormat("en-US", { timeZone, hour: "numeric", minute: "2-digit", second: "2-digit" }).format(epochMs);
+/** "December 24, 2026", for a "YYYY-MM-DD" day. */
+export const formatLongDay = (day: string) =>
+  new Date(day).toLocaleDateString("en-US", { timeZone: "UTC", dateStyle: "long" });
 /** "2 PM ET", for a whole hour in `timeZone`. */
 export function formatHour(hour: number, timeZone: string): string {
   const zone = new Intl.DateTimeFormat("en-US", { timeZone, timeZoneName: "shortGeneric" })

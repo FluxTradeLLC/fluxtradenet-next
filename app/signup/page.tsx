@@ -3,15 +3,17 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { RedirectIfSignedIn } from "@/components/auth/RedirectIfSignedIn";
 import { SignUpForm } from "@/components/auth/SignUpForm";
+import { SHARED_OPEN_GRAPH, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Sign Up — FluxTrade",
   description:
     "Create your FluxTrade account and access automated NinjaTrader strategies and professional indicators.",
   openGraph: {
+    ...SHARED_OPEN_GRAPH,
     title: "Sign Up — FluxTrade",
     description: "Create your FluxTrade account to access FluxTrade strategies and indicators.",
-    url: "https://fluxtrade.net/signup",
+    url: `${SITE_URL}/signup`,
   },
 };
 

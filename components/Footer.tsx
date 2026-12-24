@@ -11,7 +11,7 @@ const footerLinks = {
     { label: "Live Stream", href: "/stream" },
   ],
   Company: [
-    // { label: "Blog", href: "/blog" },
+    { label: "Blog", href: "/blog" },
     { label: "Affiliates", href: "/affiliates" },
     { label: "Support", href: "/support" },
     { label: "YouTube", href: "https://www.youtube.com/@FluxTradeLLC" },
@@ -21,6 +21,7 @@ const footerLinks = {
     { label: "Policies", href: "/policies" },
     { label: "Disclaimers", href: "/disclaimers" },
     { label: "Strategy Settings", href: "/strategy-settings" },
+    { label: "Sitemap", href: "/sitemap.xml" },
   ],
 };
 
@@ -85,6 +86,8 @@ export function Footer() {
                   <li key={link.label}>
                     <Link
                       href={link.href}
+                      // The sitemap is a file, so there is no page to load ahead.
+                      prefetch={link.href.endsWith(".xml") ? false : undefined}
                       className="text-sm text-muted transition-colors hover:text-flux-green"
                     >
                       {link.label}

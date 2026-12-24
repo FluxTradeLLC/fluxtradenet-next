@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { BacktestExplorerContent } from "@/components/backtests/BacktestExplorerContent";
+import { SHARED_OPEN_GRAPH, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Backtest Explorer — Strategy Performance Analysis",
@@ -16,11 +17,13 @@ export const metadata: Metadata = {
     "backtest explorer",
     "strategy comparison",
   ],
+  alternates: { canonical: `${SITE_URL}/backtests/explorer` },
   openGraph: {
+    ...SHARED_OPEN_GRAPH,
     title: "FluxTrade Backtest Explorer",
     description:
       "Interactive analysis of backtest results across FluxTrade strategies.",
-    url: "https://fluxtrade.net/backtests/explorer",
+    url: `${SITE_URL}/backtests/explorer`,
   },
 };
 

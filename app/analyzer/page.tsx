@@ -3,6 +3,7 @@ import { AnalyzerTool } from "@/components/analyzer/AnalyzerTool";
 import { AnalyzerNav, DISCLAIMER, JsonLd, Section } from "@/components/analyzer/InfoPage";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { checkedOn, groupByFirm } from "@/lib/analyzer/firms";
 import { formatWholeMoney, plural } from "@/lib/analyzer/format";
 import { loadSiteRules } from "@/lib/analyzer/load-rules";
 import { REPORT_PRICE } from "@/lib/analyzer/report-offer";
@@ -19,6 +20,7 @@ export const metadata = pageMetadata(page);
 
 export default function AnalyzerPage() {
   const rules = loadSiteRules();
+  const firms = groupByFirm(rules);
 
   return (
     <>
@@ -44,10 +46,10 @@ export default function AnalyzerPage() {
       <main className="print:max-w-none print:p-0 mx-auto w-full max-w-5xl px-4 pt-28 pb-16 sm:px-6 sm:pt-32 sm:pb-24">
         <div className="mx-auto max-w-2xl text-center print:hidden">
           <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Would your trades have passed the evaluation?
+            Would your trades have passed a prop firm evaluation?
           </h1>
           <p className="mt-3 text-muted">
-            Check a NinjaTrader 8 export against prop firm rules. Free, and no account needed.
+            Check a NinjaTrader 8 export against the rules of {firms.length} futures prop firms. Free, and no account needed.
           </p>
           <p className="mt-2 text-sm text-muted">
             Already bought a report?{" "}
@@ -96,34 +98,36 @@ export default function AnalyzerPage() {
           <section id="evaluations" className="mt-10 max-w-3xl scroll-mt-24">
             <h2 className="text-xl font-bold text-white sm:text-2xl">Evaluations you can check</h2>
             <div className="mt-4 divide-y divide-border border-y border-border">
-              {[...new Set(rules.map((candidate) => candidate.firm))].map((firm) => {
-                const accounts = rules.filter((candidate) => candidate.firm === firm);
-                return (
-                  <details key={firm} className="py-4">
-                    <summary className="cursor-pointer font-semibold text-white">
-                      {firm}
-                      <span className="ml-2 font-normal text-muted">{plural(accounts.length, "account type")}</span>
-                    </summary>
-                    <ul className="mt-3 space-y-3">
-                      {accounts.map((candidate) => (
-                        <li key={candidate.id}>
-                          <Link href={`/analyzer/rules/${candidate.id}`} className={contentLinkClass}>
-                            {candidate.accountName}
-                          </Link>
-                          <p className="mt-1 text-sm text-muted">
-                            {formatWholeMoney(candidate.profitTarget)} target,{" "}
-                            {formatWholeMoney(candidate.drawdown.amount)} maximum drawdown
-                            {candidate.status === "draft" ? ". Unverified draft, only shown in development." : ""}
-                          </p>
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-                );
-              })}
+              {firms.map(({ name, slug, accounts }) => (
+                <details key={slug} className="py-4">
+                  <summary className="cursor-pointer font-semibold text-white">
+                    {name}
+                    <span className="ml-2 font-normal text-muted">{plural(accounts.length, "account type")}</span>
+                  </summary>
+                  <p className="mt-3">
+                    <Link href={`/analyzer/rules/${slug}`} className={contentLinkClass}>
+                      Compare every {name} account
+                    </Link>
+                  </p>
+                  <ul className="mt-3 space-y-3">
+                    {accounts.map((candidate) => (
+                      <li key={candidate.id}>
+                        <Link href={`/analyzer/rules/${candidate.id}`} className={contentLinkClass}>
+                          {candidate.accountName}
+                        </Link>
+                        <p className="mt-1 text-sm text-muted">
+                          {formatWholeMoney(candidate.profitTarget)} target,{" "}
+                          {formatWholeMoney(candidate.drawdown.amount)} maximum drawdown
+                          {candidate.status === "draft" ? ". Unverified draft, only shown in development." : ""}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              ))}
             </div>
             <p className="mt-4 text-sm text-muted">
-              Each account&apos;s page says where its rules came from and when we last checked them.
+              Rules last checked {checkedOn(rules)}. Each account&apos;s page says where its rules came from.
             </p>
           </section>
 

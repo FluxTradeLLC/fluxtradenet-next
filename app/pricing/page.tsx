@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { PricingContent } from "@/components/pricing/PricingContent";
+import { SHARED_OPEN_GRAPH, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Pricing — Trading Software Subscriptions",
@@ -13,11 +14,13 @@ export const metadata: Metadata = {
     "automated trading subscription",
     "prop firm trading tools pricing",
   ],
+  alternates: { canonical: `${SITE_URL}/pricing` },
   openGraph: {
+    ...SHARED_OPEN_GRAPH,
     title: "FluxTrade Pricing — Trading Software Subscriptions",
     description:
       "Flexible monthly, quarterly, and yearly plans for automated strategies and professional indicators.",
-    url: "https://fluxtrade.net/pricing",
+    url: `${SITE_URL}/pricing`,
   },
 };
 

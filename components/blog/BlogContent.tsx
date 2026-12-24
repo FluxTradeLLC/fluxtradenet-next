@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ContentPageLayout } from "@/components/layout/ContentPageLayout";
+import { blogPosts } from "@/lib/blog";
 import { contentCardClass } from "@/lib/content-ui";
 import { s } from "@/lib/strings";
 
@@ -62,6 +63,8 @@ const articles = [
   },
 ];
 
+const listed = new Set(blogPosts.filter((post) => post.listed).map((post) => `/blog/${post.slug}`));
+
 export function BlogContent() {
   return (
     <ContentPageLayout
@@ -72,7 +75,7 @@ export function BlogContent() {
       centered={false}
     >
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        {articles.map((article) => (
+        {articles.filter(({ link }) => listed.has(link)).map((article) => (
           <article
             key={article.id}
             className={`${contentCardClass} transition-colors hover:border-flux-green/30`}

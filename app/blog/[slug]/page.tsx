@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { blogPosts, getBlogPost } from "@/lib/blog";
+import { SHARED_OPEN_GRAPH, SITE_URL } from "@/lib/seo";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -24,10 +25,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: post.seo.title,
     description: post.seo.description,
     keywords: post.seo.keywords.split(", "),
+    alternates: { canonical: `${SITE_URL}/blog/${slug}` },
     openGraph: {
+      ...SHARED_OPEN_GRAPH,
       title: post.seo.title,
       description: post.seo.description,
-      url: `https://fluxtrade.net/blog/${slug}`,
+      url: `${SITE_URL}/blog/${slug}`,
       type: "article",
     },
   };

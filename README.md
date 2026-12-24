@@ -152,8 +152,10 @@ Use only the firm's official rules page, never memory or a third-party summary.
 5. Run `npm test` and `npm run build`. The build stops if anything is missing.
 
 The new account appears in the tool, gets its own page at
-`/analyzer/rules/<id>`, and is added to the sitemap. Its firm and
-name fill the two lists in the tool. Reports compare all accounts of one size.
+`/analyzer/rules/<id>`, joins its firm's page at `/analyzer/rules/<firm>`, and is
+added to the sitemap. Its firm and name fill the two lists in the tool. If the
+name is too long for a search result, `npm test` fails: add a shorter wording to
+`lib/analyzer/firms.ts`. Reports compare all accounts of one size.
 
 On December 24, 2026, Topstep, FTMO Futures, Bulenox, Lucid Trading, Take Profit
 Trader and My Funded Futures were read on their own pages. Apex and Tradeify block automated reading, so theirs were only matched

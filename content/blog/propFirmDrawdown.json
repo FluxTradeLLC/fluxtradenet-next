@@ -13,11 +13,11 @@
     },
     "dailyDrawdownLimits": {
       "heading": "Daily Drawdown Limits",
-      "content": "Many prop firms have daily drawdown limits—if your account drops by a certain percentage in a single day, you're out. This sounds fair, but consider this scenario: You start the day with a $10,000 account. You make $500 in the morning, bringing your balance to $10,500. Then you lose $600 in the afternoon. Your account is now $9,900—still above your starting balance—but many firms calculate the daily drawdown from the day's peak, not the starting balance. That $600 loss from $10,500 might violate your daily limit even though you're still profitable."
+      "content": "Many prop firms have daily drawdown limits—if your account drops by a certain percentage in a single day, you're out. This sounds fair, but consider this scenario: You start the day with a $10,000 account. You make $500 in the morning, bringing your balance to $10,500. Then you lose $600 in the afternoon. Your account is now $9,900, only $100 below where you started, but some firms calculate the daily drawdown from the day's peak, not the starting balance. That $600 loss from $10,500 might violate your daily limit even though you're down just $100 on the day."
     },
     "trailingDrawdowns": {
       "heading": "Trailing Drawdowns: The Moving Target",
-      "content": "Trailing drawdowns are even more insidious. As you profit, your drawdown limit moves up with your account balance. For example, if you start with a $10,000 account and a 10% trailing drawdown, your limit starts at $9,000. But if you profit to $11,000, your new limit becomes $9,900. If you then drop back to $10,000, you've violated the trailing drawdown even though you're still profitable overall."
+      "content": "Trailing drawdowns are even more insidious. As you profit, your drawdown limit moves up with your account balance. For example, if you start with a $10,000 account and a 10% trailing drawdown, your limit starts at $9,000. But if you profit to $11,000, your new limit becomes $9,900. If you then drop back to $9,900, you've hit the trailing drawdown, even though you're only $100 below where you started."
     },
     "hiddenRules": {
       "heading": "The Hidden Rules",
