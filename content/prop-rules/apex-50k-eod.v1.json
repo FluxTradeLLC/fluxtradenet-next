@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "apex-50k-eod",
+  "version": 1,
+  "status": "public",
+  "firm": "Apex Trader Funding",
+  "accountName": "$50K End-of-Day Trail Evaluation",
+  "startingBalance": 50000,
+  "profitTarget": 3000,
+  "breachWhen": "atOrBelow",
+  "drawdown": {
+    "type": "endOfDayTrailing",
+    "amount": 2000,
+    "floorStopsAt": null,
+    "includesUnrealized": true
+  },
+  "dailyLossLimit": {
+    "amount": 1000,
+    "includesUnrealized": true,
+    "onBreach": "pause"
+  },
+  "consistency": null,
+  "minTradingDays": 0,
+  "maxContracts": {
+    "limit": 6,
+    "microsPerStandard": 10,
+    "onBreach": "warn"
+  },
+  "timeLimit": {
+    "days": 30,
+    "unit": "calendar"
+  },
+  "sessionRollover": {
+    "time": "18:00",
+    "timeZone": "America/New_York"
+  },
+  "sourceUrl": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/",
+  "sourceReadBy": "excerpts",
+  "lastVerified": "2026-12-24",
+  "effectiveDate": null,
+  "notes": "Numbers from a summary the site owner supplied, matched against search excerpts of Apex's help center on December 24, 2026. The site blocks automated reading, so no page was read in full. On Rithmic and WealthCharts the floor stops at $53,000, the profit target balance; on Tradovate it never stops. null is the stricter one, and it only matters above the profit target. Apex counts the 30 days from purchase; the analyzer counts from the first trade. Assumed: going over the contract limit only warns."
+}

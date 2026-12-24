@@ -1084,6 +1084,8 @@
     "refundContact": "To request a refund, please contact",
     "refundContactSupport": "support",
     "refundContactDetails": "with your account email and payment details.",
+    "refundTradeAnalyzerBold": "Trade Analyzer reports:",
+    "refundTradeAnalyzer": "The one-time Trade Analyzer full report is not refundable, except where the law requires it. The refunds above apply to subscriptions only.",
     "refundProcessing": "Processing times may vary depending on your payment provider.",
     "cancellationPolicy": "Cancellation Policy",
     "cancellationDescription": "You may cancel your subscription at any time. To cancel your subscription:",
@@ -1099,7 +1101,7 @@
     "visitSupport": "Visit our",
     "supportPage": "Support page",
     "supportPageEnd": "to get in touch with us or submit a support request.",
-    "lastUpdated": "Last updated: October 22, 2026"
+    "lastUpdated": "Last updated: December 24, 2026"
   },
   "terms": {
     "title": "Terms and Conditions",

@@ -224,3 +224,46 @@ tp-widget-wrapper {
     animation: none;
   }
 }
+
+/* The trade report prints as dark text on white, whatever the screen looks like. */
+@media print {
+  /* Both, or the page margins keep the site's dark background. */
+  html:has([data-report]),
+  html:has([data-report]) body {
+    background: #ffffff;
+    color-scheme: light;
+  }
+
+  /* Legend swatches set their own color, so they keep it. */
+  [data-report] *:not([style*="background-color"]) {
+    background-color: transparent !important;
+  }
+
+  [data-report] * {
+    border-color: #cccccc !important;
+    box-shadow: none !important;
+    color: #1a1a1a !important;
+  }
+
+  [data-report] .glass-card {
+    border: 0;
+    padding: 0;
+  }
+
+  [data-report] :is(h2, h3, summary) {
+    break-after: avoid;
+  }
+
+  [data-report] :is(tr, li, figure > div) {
+    break-inside: avoid;
+  }
+
+  [data-report] .recharts-cartesian-grid line {
+    stroke: #dddddd !important;
+  }
+
+  [data-report] svg text,
+  [data-report] svg tspan {
+    fill: #1a1a1a !important;
+  }
+}

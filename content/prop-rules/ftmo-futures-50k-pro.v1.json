@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "ftmo-futures-50k-pro",
+  "version": 1,
+  "status": "public",
+  "firm": "FTMO Futures",
+  "accountName": "$50K Pro Evaluation",
+  "startingBalance": 50000,
+  "profitTarget": 3000,
+  "breachWhen": "atOrBelow",
+  "drawdown": {
+    "type": "endOfDayTrailing",
+    "amount": 3000,
+    "floorStopsAt": 50000,
+    "includesUnrealized": true
+  },
+  "dailyLossLimit": {
+    "amount": 1000,
+    "includesUnrealized": true,
+    "onBreach": "fail"
+  },
+  "consistency": {
+    "maxBestDayPercent": 50,
+    "formula": "bestDayOverTotalProfit"
+  },
+  "minTradingDays": 0,
+  "maxContracts": {
+    "limit": 5,
+    "microsPerStandard": 10,
+    "onBreach": "warn"
+  },
+  "timeLimit": null,
+  "passChecked": "dayEnd",
+  "sessionRollover": {
+    "time": "18:00",
+    "timeZone": "America/New_York"
+  },
+  "sourceUrl": "https://ftmo.com/en/futures/trading-objectives-and-rules/",
+  "lastVerified": "2026-12-24",
+  "effectiveDate": null,
+  "notes": "Read with https://ftmo.com/en/futures/comparison-table/. Passing is assessed after the trading day ends. No minimum number of trading days is listed. Not stated: what happens over the contract limit."
+}

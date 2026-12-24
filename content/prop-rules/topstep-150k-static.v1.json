@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "topstep-150k-static",
+  "version": 1,
+  "status": "public",
+  "firm": "Topstep",
+  "accountName": "$150K Static Trading Combine",
+  "startingBalance": 150000,
+  "profitTarget": 12000,
+  "breachWhen": "atOrBelow",
+  "drawdown": {
+    "type": "static",
+    "amount": 6000,
+    "floorStopsAt": null,
+    "includesUnrealized": true
+  },
+  "dailyLossLimit": {
+    "amount": 3000,
+    "includesUnrealized": true,
+    "onBreach": "pause"
+  },
+  "consistency": {
+    "maxBestDayPercent": 55,
+    "formula": "bestDayOverTotalProfit"
+  },
+  "minTradingDays": 0,
+  "maxContracts": {
+    "limit": 15,
+    "microsPerStandard": 10,
+    "onBreach": "warn"
+  },
+  "timeLimit": {
+    "days": 90,
+    "unit": "calendar"
+  },
+  "sessionRollover": {
+    "time": "17:00",
+    "timeZone": "America/Chicago"
+  },
+  "sourceUrl": "https://help.topstep.com/en/articles/15520357-topstep-labs",
+  "lastVerified": "2026-12-24",
+  "effectiveDate": null,
+  "notes": "A Topstep Labs account. It expires 90 days after purchase; the analyzer counts from the first trade. No minimum number of days is listed. Not stated: what happens over the position limit."
+}

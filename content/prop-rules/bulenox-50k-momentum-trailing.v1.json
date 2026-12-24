@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "bulenox-50k-momentum-trailing",
+  "version": 1,
+  "status": "public",
+  "firm": "Bulenox",
+  "accountName": "$50K Momentum, trailing drawdown (Option 1)",
+  "startingBalance": 50000,
+  "profitTarget": 3000,
+  "breachWhen": "atOrBelow",
+  "drawdown": {
+    "type": "intradayTrailing",
+    "amount": 2000,
+    "floorStopsAt": null,
+    "includesUnrealized": true
+  },
+  "dailyLossLimit": null,
+  "consistency": null,
+  "minTradingDays": 0,
+  "maxContracts": {
+    "limit": 7,
+    "microsPerStandard": 10,
+    "onBreach": "warn"
+  },
+  "timeLimit": {
+    "days": 30,
+    "unit": "calendar"
+  },
+  "sessionRollover": {
+    "time": "17:00",
+    "timeZone": "America/Chicago"
+  },
+  "sourceUrl": "https://bulenox.com/help-center/momentum",
+  "lastVerified": "2026-12-24",
+  "effectiveDate": null,
+  "notes": "Valid for 30 days from activation; the analyzer counts from the first trade. The page gives no point where the drawdown stops during the evaluation. The trading day and how the daily limit works come from the Qualification help page."
+}

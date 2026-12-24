@@ -61,6 +61,9 @@ export const STRIPE_PRICE_IDS = {
       KRAKEN: "price_1Tu0eQDHqntRcM5iMsV5AtW2",
       CERBERUS: "price_1Tu0f9DHqntRcM5iAfl18QDg",
       ORMS: "price_1Tu0fSDHqntRcM5i5j1EF0HB",
+    },
+    ONE_TIME: {
+      TRADE_ANALYSIS: "price_1UqJWODHqntRcM5i157aixMb"
     }
   },
   PRODUCTION: {
@@ -77,10 +80,13 @@ export const STRIPE_PRICE_IDS = {
       ORMS: "price_1Tu0lNDHqntRcM5i4yEiVh3t",
     },
     YEARLY: {
-      HYDRA: "price_1Tu0lIDHqntRcM5iM6WX9wUO",
-      KRAKEN: "price_1Tu0eQDHqntRcM5iMsV5AtW2",
+      HYDRA: "price_1Tu0lLDHqntRcM5i2F01aL9K",
+      KRAKEN: "price_1Tu0lIDHqntRcM5iM6WX9wUO",
       CERBERUS: "price_1Tu0lMDHqntRcM5idXWBeE53",
       ORMS: "price_1Tu0lNDHqntRcM5i9Q3bm1Yn",
+    },
+    ONE_TIME: {
+      TRADE_ANALYSIS: "price_1UqJWSDHqntRcM5irdlBjnaD"
     }
   }
 }
@@ -99,7 +105,7 @@ export function getPriceIdForStrategy(
   strategyKey: StrategyKey,
   billingPeriod: BillingPeriod,
 ): string {
-  const periodKey = billingPeriod.toUpperCase() as keyof typeof STRIPE_PRICE_IDS.LOCAL;
+  const periodKey = billingPeriod.toUpperCase() as Uppercase<BillingPeriod>;
   return STRIPE_PRICE_IDS[getStripeEnv()][periodKey][strategyKey];
 }
 

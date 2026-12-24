@@ -5,6 +5,8 @@ import { useProtectedApiReady } from "@/hooks/useProtectedApiReady";
 import Link from "next/link";
 import { useUser } from "@clerk/nextjs";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { takeReturnPath } from "@/lib/after-sign-in";
 import { apiFetch } from "@/lib/api";
 import { getUserEmail } from "@/lib/auth-cookies";
 import { SignInForm } from "@/components/auth/SignInForm";
@@ -18,6 +20,12 @@ function AccountDashboard() {
   const apiReady = useProtectedApiReady();
   const [isPaid, setIsPaid] = useState(false);
   const [portalLoading, setPortalLoading] = useState(false);
+
+  const router = useRouter();
+  useEffect(() => {
+    const path = takeReturnPath();
+    if (path) router.replace(path);
+  }, [router]);
 
   const displayEmail =
     user?.primaryEmailAddress?.emailAddress ?? getUserEmail();
@@ -109,6 +117,14 @@ function AccountDashboard() {
             </p>
             <Link href="/downloads" className="btn-primary inline-flex px-6 py-2.5 text-sm">
               Downloads
+            </Link>
+          </div>
+
+          <div className="space-y-3">
+            <h2 className="text-2xl font-bold text-white">Trade Analyzer</h2>
+            <p className="text-sm text-muted">Open the full reports you&apos;ve paid for, on any device.</p>
+            <Link href="/analyzer/reports" className="btn-primary inline-flex px-6 py-2.5 text-sm">
+              Your Reports
             </Link>
           </div>
 

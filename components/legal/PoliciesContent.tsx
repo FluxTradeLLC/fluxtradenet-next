@@ -40,6 +40,13 @@ export function PoliciesContent() {
             {s("policy.refundEndsAccess")}
           </p>
           <p className={contentBodyClass}>
+            -{" "}
+            <strong className="text-white">
+              {s("policy.refundTradeAnalyzerBold")}
+            </strong>{" "}
+            {s("policy.refundTradeAnalyzer")}
+          </p>
+          <p className={contentBodyClass}>
             - {s("policy.refundContact")}{" "}
             <a href="mailto:grant@fluxtrade.net" className={contentLinkClass}>
               {s("policy.refundContactSupport")}

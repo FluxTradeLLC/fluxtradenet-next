@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "my-funded-futures-50k-pro",
+  "version": 1,
+  "status": "public",
+  "firm": "My Funded Futures",
+  "accountName": "$50K Pro Evaluation",
+  "startingBalance": 50000,
+  "profitTarget": 3000,
+  "breachWhen": "below",
+  "drawdown": {
+    "type": "endOfDayTrailing",
+    "amount": 2000,
+    "floorStopsAt": 50100,
+    "includesUnrealized": true
+  },
+  "dailyLossLimit": null,
+  "consistency": {
+    "maxBestDayPercent": 50,
+    "formula": "bestDayOverTotalProfit"
+  },
+  "minTradingDays": 2,
+  "maxContracts": {
+    "limit": 3,
+    "microsPerStandard": 10,
+    "onBreach": "warn"
+  },
+  "timeLimit": null,
+  "sessionRollover": {
+    "time": "18:00",
+    "timeZone": "America/New_York"
+  },
+  "sourceUrl": "https://help.myfundedfutures.com/en/articles/17573707-comprehensive-look-into-redesigned-pro-plan",
+  "lastVerified": "2026-12-24",
+  "effectiveDate": null,
+  "notes": "Read on My Funded Futures' help center on December 24, 2026: the plan, end-of-day drawdown, consistency and trading hours articles. An account fails when it goes below its minimum balance, so reaching it exactly doesn't fail it here. Assumed: going over the contract limit only warns. The firm says it can breach a funded account, but not what it does in the evaluation."
+}

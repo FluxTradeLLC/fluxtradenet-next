@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "tradeify-25k-select-30",
+  "version": 1,
+  "status": "public",
+  "firm": "Tradeify",
+  "accountName": "$25K Select Evaluation, 30% consistency",
+  "startingBalance": 25000,
+  "profitTarget": 1500,
+  "breachWhen": "atOrBelow",
+  "drawdown": {
+    "type": "endOfDayTrailing",
+    "amount": 1000,
+    "floorStopsAt": null,
+    "includesUnrealized": true
+  },
+  "dailyLossLimit": null,
+  "consistency": {
+    "maxBestDayPercent": 30,
+    "formula": "bestDayOverTotalProfit"
+  },
+  "minTradingDays": 4,
+  "maxContracts": {
+    "limit": 1,
+    "microsPerStandard": 10,
+    "onBreach": "warn"
+  },
+  "timeLimit": null,
+  "sessionRollover": {
+    "time": "18:00",
+    "timeZone": "America/New_York"
+  },
+  "sourceUrl": "https://help.tradeify.co/en/articles/12853921-select-evaluation-accounts",
+  "sourceReadBy": "excerpts",
+  "lastVerified": "2026-12-24",
+  "effectiveDate": null,
+  "notes": "Numbers from a Google summary the site owner supplied, matched against search excerpts of Tradeify's help center on December 24, 2026. The help center blocks automated reading, so no page was read in full. The 30% and 40% options are bought separately. The 50% add-on is left out. Assumed: going over the contract limit only warns."
+}

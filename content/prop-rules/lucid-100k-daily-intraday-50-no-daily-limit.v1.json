@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "lucid-100k-daily-intraday-50-no-daily-limit",
+  "version": 1,
+  "status": "public",
+  "firm": "Lucid Trading",
+  "accountName": "$100K LucidDaily, intraday drawdown, 50% consistency, no daily limit",
+  "startingBalance": 100000,
+  "profitTarget": 6000,
+  "breachWhen": "atOrBelow",
+  "drawdown": {
+    "type": "intradayTrailing",
+    "amount": 3000,
+    "floorStopsAt": 100100,
+    "includesUnrealized": true
+  },
+  "dailyLossLimit": null,
+  "consistency": {
+    "maxBestDayPercent": 50,
+    "formula": "bestDayOverTotalProfit"
+  },
+  "minTradingDays": 0,
+  "maxContracts": {
+    "limit": 6,
+    "microsPerStandard": 10,
+    "onBreach": "warn"
+  },
+  "timeLimit": null,
+  "sessionRollover": {
+    "time": "18:00",
+    "timeZone": "America/New_York"
+  },
+  "sourceUrl": "https://support.lucidtrading.com/en/articles/15996664-luciddaily-evaluation",
+  "lastVerified": "2026-12-24",
+  "effectiveDate": null,
+  "notes": "Read on Lucid Trading's help center on December 24, 2026: the evaluation, customization, drawdown and trading hours articles. Drawdown type, daily loss limit and consistency are chosen at checkout. The evaluation article lists 50% consistency, while the customization article calls 40% standard and 50% an add-on. The 30% option is left out. Lucid adds a small cushion to its 50% rule, worth $60 on a $3,000 target, but says it varies. It isn't modeled, so a best day just over 50% may still pass. Assumed: going over the contract limit only warns, since the articles don't say what happens."
+}

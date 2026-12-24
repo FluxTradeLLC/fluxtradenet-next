@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "apex-150k-intraday",
+  "version": 1,
+  "status": "public",
+  "firm": "Apex Trader Funding",
+  "accountName": "$150K Intraday Trail Evaluation",
+  "startingBalance": 150000,
+  "profitTarget": 9000,
+  "breachWhen": "atOrBelow",
+  "drawdown": {
+    "type": "intradayTrailing",
+    "amount": 4000,
+    "floorStopsAt": null,
+    "includesUnrealized": true
+  },
+  "dailyLossLimit": null,
+  "consistency": null,
+  "minTradingDays": 0,
+  "maxContracts": {
+    "limit": 12,
+    "microsPerStandard": 10,
+    "onBreach": "warn"
+  },
+  "timeLimit": {
+    "days": 30,
+    "unit": "calendar"
+  },
+  "sessionRollover": {
+    "time": "18:00",
+    "timeZone": "America/New_York"
+  },
+  "sourceUrl": "https://apextraderfunding.com/help-center/evaluation-accounts-ea/intraday-trailing-drawdown-evaluations/",
+  "sourceReadBy": "excerpts",
+  "lastVerified": "2026-12-24",
+  "effectiveDate": null,
+  "notes": "Numbers from a summary the site owner supplied, matched against search excerpts of Apex's help center on December 24, 2026. The site blocks automated reading, so no page was read in full. On Rithmic and WealthCharts the floor stops at $159,000, the profit target balance; on Tradovate it never stops. null is the stricter one, and it only matters above the profit target. Apex counts the 30 days from purchase; the analyzer counts from the first trade. Assumed: going over the contract limit only warns, and the trading day starts at 6 PM New York time, which Apex states for end-of-day accounts."
+}

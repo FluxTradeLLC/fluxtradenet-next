@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "tradeify-300k-select-40",
+  "version": 1,
+  "status": "public",
+  "firm": "Tradeify",
+  "accountName": "$300K Select Evaluation, 40% consistency",
+  "startingBalance": 300000,
+  "profitTarget": 14000,
+  "breachWhen": "atOrBelow",
+  "drawdown": {
+    "type": "endOfDayTrailing",
+    "amount": 8000,
+    "floorStopsAt": null,
+    "includesUnrealized": true
+  },
+  "dailyLossLimit": {
+    "amount": 4000,
+    "includesUnrealized": true,
+    "onBreach": "pause"
+  },
+  "consistency": {
+    "maxBestDayPercent": 40,
+    "formula": "bestDayOverTotalProfit"
+  },
+  "minTradingDays": 3,
+  "maxContracts": {
+    "limit": 16,
+    "microsPerStandard": 10,
+    "onBreach": "warn"
+  },
+  "timeLimit": null,
+  "sessionRollover": {
+    "time": "18:00",
+    "timeZone": "America/New_York"
+  },
+  "sourceUrl": "https://help.tradeify.co/en/articles/17845238-300k-select-account-permanent-plan",
+  "sourceReadBy": "excerpts",
+  "lastVerified": "2026-12-24",
+  "effectiveDate": null,
+  "notes": "Numbers from a Google summary the site owner supplied, matched against search excerpts of Tradeify's help center on December 24, 2026. The help center blocks automated reading, so no page was read in full. UNCONFIRMED: Tradeify's article on this account gives a $4,000 daily loss limit, but its general Select articles say evaluations have none. Assumed: reaching it only pauses the day, and going over the contract limit only warns."
+}

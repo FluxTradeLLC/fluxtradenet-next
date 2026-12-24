@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "take-profit-trader-50k-intraday",
+  "version": 1,
+  "status": "public",
+  "firm": "Take Profit Trader",
+  "accountName": "$50K Intraday Test",
+  "startingBalance": 50000,
+  "profitTarget": 3000,
+  "breachWhen": "atOrBelow",
+  "drawdown": {
+    "type": "intradayTrailing",
+    "amount": 2000,
+    "floorStopsAt": 50000,
+    "includesUnrealized": true
+  },
+  "dailyLossLimit": null,
+  "consistency": {
+    "maxBestDayPercent": 50,
+    "formula": "bestDayBelowTotalProfit"
+  },
+  "minTradingDays": 3,
+  "maxContracts": {
+    "limit": 6,
+    "microsPerStandard": 10,
+    "onBreach": "warn"
+  },
+  "timeLimit": null,
+  "sessionRollover": {
+    "time": "18:00",
+    "timeZone": "America/New_York"
+  },
+  "sourceUrl": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866422052125-Intraday-Plan-Overview-Specifications",
+  "lastVerified": "2026-12-24",
+  "effectiveDate": "2026-11-23",
+  "notes": "Read on Take Profit Trader's help center on December 24, 2026: the plan overviews, Rules 2 to 5 and the daily loss limit article. The best day has to be below 50%, not at it. Assumed: going over the contract limit only warns, since the articles don't say what happens."
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "lucid-150k-daily-intraday-40",
+  "version": 1,
+  "status": "public",
+  "firm": "Lucid Trading",
+  "accountName": "$150K LucidDaily, intraday drawdown, 40% consistency, with daily limit",
+  "startingBalance": 150000,
+  "profitTarget": 9000,
+  "breachWhen": "atOrBelow",
+  "drawdown": {
+    "type": "intradayTrailing",
+    "amount": 4500,
+    "floorStopsAt": 150100,
+    "includesUnrealized": true
+  },
+  "dailyLossLimit": {
+    "amount": 2700,
+    "includesUnrealized": true,
+    "onBreach": "pause"
+  },
+  "consistency": {
+    "maxBestDayPercent": 40,
+    "formula": "bestDayOverTotalProfit"
+  },
+  "minTradingDays": 0,
+  "maxContracts": {
+    "limit": 10,
+    "microsPerStandard": 10,
+    "onBreach": "warn"
+  },
+  "timeLimit": null,
+  "sessionRollover": {
+    "time": "18:00",
+    "timeZone": "America/New_York"
+  },
+  "sourceUrl": "https://support.lucidtrading.com/en/articles/15996664-luciddaily-evaluation",
+  "lastVerified": "2026-12-24",
+  "effectiveDate": null,
+  "notes": "Read on Lucid Trading's help center on December 24, 2026: the evaluation, customization, drawdown and trading hours articles. Drawdown type, daily loss limit and consistency are chosen at checkout. The evaluation article lists 50% consistency, while the customization article calls 40% standard and 50% an add-on. The 30% option is left out. Assumed: going over the contract limit only warns, since the articles don't say what happens."
+}

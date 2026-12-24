@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "lucid-150k-pro",
+  "version": 1,
+  "status": "public",
+  "firm": "Lucid Trading",
+  "accountName": "$150K LucidPro, with daily limit",
+  "startingBalance": 150000,
+  "profitTarget": 9000,
+  "breachWhen": "atOrBelow",
+  "drawdown": {
+    "type": "endOfDayTrailing",
+    "amount": 4500,
+    "floorStopsAt": 150100,
+    "includesUnrealized": true
+  },
+  "dailyLossLimit": {
+    "amount": 2700,
+    "includesUnrealized": true,
+    "onBreach": "pause"
+  },
+  "consistency": null,
+  "minTradingDays": 0,
+  "maxContracts": {
+    "limit": 10,
+    "microsPerStandard": 10,
+    "onBreach": "warn"
+  },
+  "timeLimit": null,
+  "sessionRollover": {
+    "time": "18:00",
+    "timeZone": "America/New_York"
+  },
+  "sourceUrl": "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account",
+  "lastVerified": "2026-12-24",
+  "effectiveDate": null,
+  "notes": "Read on Lucid Trading's help center on December 24, 2026: the evaluation, customization, drawdown and trading hours articles. The daily loss limit is chosen at checkout. Assumed: going over the contract limit only warns, since the articles don't say what happens."
+}

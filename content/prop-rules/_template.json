@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "firm-name-account",
+  "version": 1,
+  "status": "draft",
+  "firm": "FILL IN",
+  "accountName": "FILL IN",
+  "startingBalance": null,
+  "profitTarget": null,
+  "breachWhen": "atOrBelow | below",
+  "drawdown": {
+    "type": "static | endOfDayTrailing | intradayTrailing",
+    "amount": null,
+    "floorStopsAt": null,
+    "includesUnrealized": null
+  },
+  "dailyLossLimit": {
+    "amount": null,
+    "includesUnrealized": null,
+    "onBreach": "fail | pause | failBelowStart"
+  },
+  "consistency": {
+    "maxBestDayPercent": null,
+    "formula": "bestDayOverTotalProfit | bestDayBelowTotalProfit"
+  },
+  "minTradingDays": null,
+  "maxContracts": {
+    "limit": null,
+    "microsPerStandard": null,
+    "onBreach": "fail | warn"
+  },
+  "timeLimit": {
+    "days": null,
+    "unit": "calendar | weekday"
+  },
+  "sessionRollover": {
+    "time": "HH:MM",
+    "timeZone": "America/New_York"
+  },
+  "sourceUrl": null,
+  "lastVerified": null,
+  "effectiveDate": null,
+  "notes": ""
+}

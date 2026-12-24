@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "tradeify-25k-growth",
+  "version": 1,
+  "status": "public",
+  "firm": "Tradeify",
+  "accountName": "$25K Growth Evaluation (Gauntlet or legacy)",
+  "startingBalance": 25000,
+  "profitTarget": 1500,
+  "breachWhen": "atOrBelow",
+  "drawdown": {
+    "type": "endOfDayTrailing",
+    "amount": 1000,
+    "floorStopsAt": null,
+    "includesUnrealized": true
+  },
+  "dailyLossLimit": {
+    "amount": 600,
+    "includesUnrealized": true,
+    "onBreach": "pause"
+  },
+  "consistency": null,
+  "minTradingDays": 0,
+  "maxContracts": {
+    "limit": 1,
+    "microsPerStandard": 10,
+    "onBreach": "warn"
+  },
+  "timeLimit": null,
+  "sessionRollover": {
+    "time": "18:00",
+    "timeZone": "America/New_York"
+  },
+  "sourceUrl": "https://help.tradeify.co/en/articles/19080820-growth-gauntlet-faq",
+  "sourceReadBy": "excerpts",
+  "lastVerified": "2026-12-24",
+  "effectiveDate": null,
+  "notes": "Numbers from a Google summary the site owner supplied, matched against search excerpts of Tradeify's help center on December 24, 2026. The help center blocks automated reading, so no page was read in full. Growth Gauntlet replaced Growth for new purchases, with the same numbers at this size. Assumed: going over the contract limit only warns."
+}

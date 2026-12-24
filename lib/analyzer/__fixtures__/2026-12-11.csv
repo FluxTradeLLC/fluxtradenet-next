@@ -1,0 +1,2 @@
+Trade number,Instrument,Account,Strategy,Market pos.,Qty,Entry price,Exit price,Entry time,Exit time,Entry name,Exit name,Profit,Cum. net profit,Commission,Clearing Fee,Exchange Fee,IP Fee,NFA Fee,MAE,MFE,ETD,Bars,
+1,MNQ 12-26,SimORMS1a,FluxTrade_ORMS,Long,1,26107.25,26057.25,12/11/2026 9:31:08 AM,12/11/2026 9:32:18 AM,Long Breakout,Stop loss,($101.70),($101.70),$1.70,$0.00,$0.00,$0.00,$0.00,$101.00,$36.00,$137.70,2,

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "take-profit-trader-50k-legacy",
+  "version": 1,
+  "status": "public",
+  "firm": "Take Profit Trader",
+  "accountName": "$50K Legacy Test, bought before November 23, 2026",
+  "startingBalance": 50000,
+  "profitTarget": 3000,
+  "breachWhen": "atOrBelow",
+  "drawdown": {
+    "type": "endOfDayTrailing",
+    "amount": 2000,
+    "floorStopsAt": 50000,
+    "includesUnrealized": true
+  },
+  "dailyLossLimit": null,
+  "consistency": {
+    "maxBestDayPercent": 50,
+    "formula": "bestDayBelowTotalProfit"
+  },
+  "minTradingDays": 3,
+  "maxContracts": {
+    "limit": 6,
+    "microsPerStandard": 10,
+    "onBreach": "warn"
+  },
+  "timeLimit": null,
+  "sessionRollover": {
+    "time": "18:00",
+    "timeZone": "America/New_York"
+  },
+  "sourceUrl": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170265979165-Rule-3-Stay-Within-Your-Drawdown-and-Daily-Loss-Limit",
+  "lastVerified": "2026-12-24",
+  "effectiveDate": null,
+  "notes": "Read on Take Profit Trader's help center on December 24, 2026: the plan overviews, Rules 2 to 5 and the daily loss limit article. The best day has to be below 50%, not at it. No longer sold, but existing accounts keep these rules. Assumed: going over the contract limit only warns, since the articles don't say what happens."
+}

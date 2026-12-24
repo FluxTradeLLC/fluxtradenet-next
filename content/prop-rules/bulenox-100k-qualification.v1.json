@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "bulenox-100k-qualification",
+  "version": 1,
+  "status": "public",
+  "firm": "Bulenox",
+  "accountName": "$100K Qualification, trailing drawdown (Option 1)",
+  "startingBalance": 100000,
+  "profitTarget": 6000,
+  "breachWhen": "atOrBelow",
+  "drawdown": {
+    "type": "intradayTrailing",
+    "amount": 3000,
+    "floorStopsAt": null,
+    "includesUnrealized": true
+  },
+  "dailyLossLimit": null,
+  "consistency": null,
+  "minTradingDays": 0,
+  "maxContracts": {
+    "limit": 12,
+    "microsPerStandard": 10,
+    "onBreach": "warn"
+  },
+  "timeLimit": {
+    "days": 30,
+    "unit": "calendar"
+  },
+  "sessionRollover": {
+    "time": "17:00",
+    "timeZone": "America/Chicago"
+  },
+  "sourceUrl": "https://bulenox.com/help-center/qualification",
+  "lastVerified": "2026-12-24",
+  "effectiveDate": null,
+  "notes": "Amounts from https://bulenox.com/accounts-pricing. The help page says both \"reaches\" and \"falls below\" the drawdown, so touching it counts. Option 2 is left out: its contract limit scales with cash on hand, which the engine cannot check yet. The pricing page says access is valid for 30 days; the analyzer counts from the first trade."
+}

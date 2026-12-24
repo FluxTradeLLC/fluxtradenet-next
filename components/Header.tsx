@@ -8,6 +8,7 @@ import { useState } from "react";
 const navLinks = [
   { label: "Automated Strategies", href: "/#strategies" },
   { label: "FREE Indicators", href: "/#indicators" },
+  { label: "FREE Trade Analyzer", href: "/analyzer" },
   { label: "Backtest Explorer", href: "/backtests/explorer" },
   { label: "Pricing", href: "/pricing" },
   // { label: "Affiliates", href: "/affiliates" },
@@ -34,12 +35,12 @@ export function Header() {
             className="h-10 w-auto transition-transform duration-300 group-hover:scale-105"
             priority
           />
-          <span className="hidden text-xl font-bold italic tracking-tight sm:block">
+          <span className="hidden text-xl font-bold italic tracking-tight sm:block lg:hidden xl:block">
             FluxTrade
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
+        <nav className="hidden items-center gap-6 whitespace-nowrap lg:flex xl:gap-8" aria-label="Main">
           {navLinks.map((link) => (
             <Link
               key={link.label}
@@ -51,13 +52,13 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 whitespace-nowrap lg:flex">
           <HeaderAuthActions layout="desktop" />
         </div>
 
         <button
           type="button"
-          className="rounded-lg border border-border p-2 text-white md:hidden"
+          className="rounded-lg border border-border p-2 text-white lg:hidden"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((prev) => !prev)}
@@ -76,7 +77,7 @@ export function Header() {
 
       {menuOpen && (
         <nav
-          className="border-t border-border bg-black px-6 py-4 md:hidden"
+          className="border-t border-border bg-black px-6 py-4 lg:hidden"
           aria-label="Mobile"
         >
           <div className="flex flex-col gap-4">

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "my-funded-futures-10k-signature",
+  "version": 1,
+  "status": "public",
+  "firm": "My Funded Futures",
+  "accountName": "$10K Signature Evaluation",
+  "startingBalance": 10000,
+  "profitTarget": 1000,
+  "breachWhen": "below",
+  "drawdown": {
+    "type": "static",
+    "amount": 500,
+    "floorStopsAt": null,
+    "includesUnrealized": true
+  },
+  "dailyLossLimit": null,
+  "consistency": null,
+  "minTradingDays": 0,
+  "maxContracts": {
+    "limit": 1,
+    "microsPerStandard": 10,
+    "microsOnly": true,
+    "onBreach": "warn"
+  },
+  "timeLimit": null,
+  "sessionRollover": {
+    "time": "18:00",
+    "timeZone": "America/New_York"
+  },
+  "sourceUrl": "https://help.myfundedfutures.com/en/articles/18543937-signature-plans-a-comprehensive-guide",
+  "lastVerified": "2026-12-24",
+  "effectiveDate": null,
+  "notes": "Read on My Funded Futures' help center on December 24, 2026: the plan, end-of-day drawdown, consistency and trading hours articles. An account fails when it goes below its minimum balance, so reaching it exactly doesn't fail it here. Standard contracts aren't allowed. Assumed: going over the contract limit only warns. The firm says it can breach a funded account, but not what it does in the evaluation."
+}

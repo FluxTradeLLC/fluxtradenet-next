@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "lucid-150k-flex-50",
+  "version": 1,
+  "status": "public",
+  "firm": "Lucid Trading",
+  "accountName": "$150K LucidFlex, 50% consistency, no daily limit",
+  "startingBalance": 150000,
+  "profitTarget": 9000,
+  "breachWhen": "atOrBelow",
+  "drawdown": {
+    "type": "endOfDayTrailing",
+    "amount": 4500,
+    "floorStopsAt": 150100,
+    "includesUnrealized": true
+  },
+  "dailyLossLimit": null,
+  "consistency": {
+    "maxBestDayPercent": 50,
+    "formula": "bestDayOverTotalProfit"
+  },
+  "minTradingDays": 0,
+  "maxContracts": {
+    "limit": 10,
+    "microsPerStandard": 10,
+    "onBreach": "warn"
+  },
+  "timeLimit": null,
+  "sessionRollover": {
+    "time": "18:00",
+    "timeZone": "America/New_York"
+  },
+  "sourceUrl": "https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account",
+  "lastVerified": "2026-12-24",
+  "effectiveDate": null,
+  "notes": "Read on Lucid Trading's help center on December 24, 2026: the evaluation, customization, drawdown and trading hours articles. LucidFlex can also be bought with a daily loss limit. That version is left out, since the articles don't give its amount. Lucid adds a small cushion to its 50% rule, worth $60 on a $3,000 target, but says it varies. It isn't modeled, so a best day just over 50% may still pass. Assumed: going over the contract limit only warns, since the articles don't say what happens."
+}

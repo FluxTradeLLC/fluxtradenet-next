@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "test-firm-50k",
+  "version": 1,
+  "status": "draft",
+  "firm": "Test Firm",
+  "accountName": "Test 50K",
+  "startingBalance": 50000,
+  "profitTarget": 3000,
+  "breachWhen": "atOrBelow",
+  "drawdown": {
+    "type": "intradayTrailing",
+    "amount": 2500,
+    "floorStopsAt": 50000,
+    "includesUnrealized": true
+  },
+  "dailyLossLimit": {
+    "amount": 1250,
+    "includesUnrealized": true,
+    "onBreach": "pause"
+  },
+  "consistency": {
+    "maxBestDayPercent": 30,
+    "formula": "bestDayOverTotalProfit"
+  },
+  "minTradingDays": 5,
+  "maxContracts": {
+    "limit": 5,
+    "microsPerStandard": 10,
+    "onBreach": "warn"
+  },
+  "timeLimit": null,
+  "sessionRollover": {
+    "time": "18:00",
+    "timeZone": "America/New_York"
+  },
+  "sourceUrl": null,
+  "lastVerified": null,
+  "effectiveDate": null,
+  "notes": "Invented rules for tests. They describe no real firm."
+}
