@@ -80,7 +80,7 @@ export function Header() {
           className="border-t border-border bg-black px-6 py-4 lg:hidden"
           aria-label="Mobile"
         >
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-4 text-center">
             {navLinks.map((link) => (
               <Link
                 key={link.label}
