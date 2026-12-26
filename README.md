@@ -183,6 +183,9 @@ or with it, because checkout depends on it.
 - Set `CLIENT_URL` to `https://www.fluxtrade.net` on the backend.
 - Check in Stripe that the live one-time price in the backend's
   `helpers/strategyPricing.js` is active and $19.
+- After deploying, open `/visitor-country`. It should show your country code. The
+  cookie banner relies on it, and is shown to everyone if it fails. It only works
+  on Netlify. The countries that are asked first are in `lib/consent-region.ts`.
 - After deploying, open `/analyzer`, try the sample data, and check
   `/sitemap.xml`. Then submit the sitemap in Google Search Console.
 

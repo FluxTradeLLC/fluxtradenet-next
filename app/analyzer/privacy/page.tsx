@@ -85,13 +85,16 @@ export default function AnalyzerPrivacyPage() {
         </p>
       </Section>
       <Section title="Other services on the page">
-        <p>Like the rest of this site, the analyzer page loads three outside services. The analyzer gives them no trade data.</p>
+        <p>Like the rest of this site, the analyzer page uses outside services. The analyzer gives them no trade data.</p>
         <ul className={contentListClass}>
           <li>Clerk, which handles signing in and uses cookies. You don&apos;t need to sign in to use the analyzer.</li>
           <li>Trustpilot, which shows the reviews box at the bottom of the page.</li>
           <li>
-            Google Analytics, which uses cookies to count visits and shows us which pages are used. We remove report and
-            checkout numbers from page addresses before they&apos;re sent to it.
+            Google Analytics, which uses cookies to count visits and shows us which pages are used. In the EU, the UK and
+            some nearby countries, it&apos;s off unless you accept it. Elsewhere it&apos;s on unless you turn it off or
+            your browser sends a Global Privacy Control signal. We work out your country from your IP address. We remove
+            report and checkout numbers from page addresses before they&apos;re sent to Google. To change your answer,
+            choose Cookie settings at the bottom of any page.
           </li>
         </ul>
       </Section>
@@ -120,7 +123,11 @@ export default function AnalyzerPrivacyPage() {
         </p>
       </Section>
       <p className="mt-10 text-sm text-muted">
-        This page covers the Trade Analyzer only. Last updated December 25, 2026.
+        This page covers the Trade Analyzer only. For the rest of the site, see our{" "}
+        <Link href="/privacy" className={contentLinkClass}>
+          Privacy Policy
+        </Link>
+        . Last updated December 25, 2026.
       </p>
     </InfoPage>
   );

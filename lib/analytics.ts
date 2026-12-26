@@ -40,7 +40,9 @@ export function isSafeEntry(entry: unknown): boolean {
   return typeof event !== "string" || SAFE_AUTO_EVENTS.test(event);
 }
 
-type AnalyticsWindow = Window & { dataLayer?: unknown[] };
+const OFF_SWITCH = `ga-disable-${GA_ID}` as const;
+
+type AnalyticsWindow = Window & { dataLayer?: unknown[]; [OFF_SWITCH]?: boolean };
 
 // Google's tag only accepts the `arguments` object, not an array.
 function gtag(...args: unknown[]): void;
@@ -65,11 +67,31 @@ function start() {
       };
     },
   });
+  // We only get here once analytics is allowed. We don't use it for ads.
+  gtag("consent", "default", {
+    analytics_storage: "granted",
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+  });
   gtag("js", new Date());
 }
 
-/** Records a visit to the current page. */
+/** Turns the tag off if it's running, and removes its cookies. */
+export function stopTracking() {
+  (window as AnalyticsWindow)[OFF_SWITCH] = true;
+  const names = document.cookie.split("; ").map((cookie) => cookie.split("=")[0]);
+  // The cookies are set on the widest domain allowed, such as .fluxtrade.net.
+  const labels = window.location.hostname.split(".");
+  const domains = ["", ...labels.map((_, i) => `; domain=${labels.slice(i).join(".")}`)];
+  for (const name of names.filter((name) => /^_ga(_|$)/.test(name))) {
+    for (const domain of domains) document.cookie = `${name}=; max-age=0; path=/${domain}`;
+  }
+}
+
+/** Records a visit to the current page. Call only once analytics is allowed. */
 export function trackPageView() {
+  (window as AnalyticsWindow)[OFF_SWITCH] = false;
   const page = cleanUrl(window.location.href);
   if (page === lastPage) return;
   const first = lastPage === null;

@@ -191,6 +191,13 @@ export function SupportContent() {
             {supportLoading ? s("support.sending") : s("support.sendEmail")}
           </button>
         </form>
+        <p className={`${contentBodyClass} mt-4 text-center text-xs`}>
+          See how we use your details in our{" "}
+          <Link href="/privacy" className={contentLinkClass}>
+            Privacy Policy
+          </Link>
+          .
+        </p>
       </div>
     </ContentPageLayout>
   );

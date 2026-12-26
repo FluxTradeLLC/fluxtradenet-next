@@ -17,6 +17,7 @@ const PAGES = [
   "/affiliates",
   "/support",
   "/terms",
+  "/privacy",
   "/policies",
   "/disclaimers",
   "/blog",

@@ -67,6 +67,15 @@ export function TermsLinks({ prefix }: { prefix: string }) {
       >
         Refund and Cancellation Policies
       </a>
+      . See our{" "}
+      <a
+        href="/privacy"
+        onClick={openInNewTab("/privacy")}
+        className="text-flux-green underline hover:text-flux-green-dim"
+      >
+        Privacy Policy
+      </a>
+      .
     </p>
   );
 }

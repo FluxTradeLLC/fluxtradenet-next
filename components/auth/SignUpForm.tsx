@@ -263,6 +263,19 @@ export function SignUpForm() {
               </a>
             </span>
           </label>
+          <p className="mt-2 ml-6 text-sm text-muted">
+            See how we use your data in our{" "}
+            <a
+              href="/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-flux-green underline hover:text-flux-green-dim"
+              aria-label="Privacy Policy (opens in new tab)"
+            >
+              Privacy Policy
+            </a>
+            .
+          </p>
         </div>
         <div className="mb-6">
           <label className="flex items-start text-sm text-muted">

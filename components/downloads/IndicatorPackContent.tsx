@@ -178,7 +178,11 @@ export function IndicatorPackContent() {
           </button>
         </form>
         <p className={`${contentBodyClass} mt-4 text-center text-xs`}>
-          Unsubscribe anytime from any update email.
+          Unsubscribe anytime from any update email. See our{" "}
+          <a href="/privacy" target="_blank" rel="noopener noreferrer" className={contentLinkClass}>
+            Privacy Policy
+          </a>
+          .
         </p>
       </div>
     </ContentPageLayout>

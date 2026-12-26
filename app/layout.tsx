@@ -4,6 +4,7 @@ import { Inter } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import { AuthSessionMonitor } from "@/components/auth/AuthSessionMonitor";
 import { ClerkSessionSync } from "@/components/auth/ClerkSessionSync";
+import { CookieBanner } from "@/components/CookieBanner";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { PREVIEW_IMAGE, SHARED_OPEN_GRAPH, SITE_URL } from "@/lib/seo";
 import "./globals.css";
@@ -57,6 +58,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground">
+        <CookieBanner />
         <ClerkProvider
           signInFallbackRedirectUrl="/account"
           signUpFallbackRedirectUrl="/account"
@@ -67,7 +69,7 @@ export default function RootLayout({
           <AuthSessionMonitor />
           {children}
         </ClerkProvider>
-        {/* Only the built site, so development and tests aren't counted. */}
+        {/* Only the built site, so development isn't counted. */}
         {process.env.NODE_ENV === "production" && <GoogleAnalytics />}
       </body>
     </html>

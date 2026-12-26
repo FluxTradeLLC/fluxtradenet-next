@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { CookieSettingsButton } from "@/components/CookieBanner";
 import { s } from "@/lib/strings";
 
 const footerLinks = {
@@ -18,6 +19,7 @@ const footerLinks = {
   ],
   Legal: [
     { label: "Terms", href: "/terms" },
+    { label: "Privacy", href: "/privacy" },
     { label: "Policies", href: "/policies" },
     { label: "Disclaimers", href: "/disclaimers" },
     { label: "Strategy Settings", href: "/strategy-settings" },
@@ -94,6 +96,11 @@ export function Footer() {
                     </Link>
                   </li>
                 ))}
+                {category === "Legal" && (
+                  <li>
+                    <CookieSettingsButton className="cursor-pointer text-sm text-muted transition-colors hover:text-flux-green" />
+                  </li>
+                )}
               </ul>
             </div>
           ))}
