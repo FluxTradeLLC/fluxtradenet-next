@@ -85,10 +85,14 @@ export default function AnalyzerPrivacyPage() {
         </p>
       </Section>
       <Section title="Other services on the page">
-        <p>Like the rest of this site, the analyzer page loads two outside services. The analyzer gives them no trade data.</p>
+        <p>Like the rest of this site, the analyzer page loads three outside services. The analyzer gives them no trade data.</p>
         <ul className={contentListClass}>
           <li>Clerk, which handles signing in and uses cookies. You don&apos;t need to sign in to use the analyzer.</li>
           <li>Trustpilot, which shows the reviews box at the bottom of the page.</li>
+          <li>
+            Google Analytics, which uses cookies to count visits and shows us which pages are used. We remove report and
+            checkout numbers from page addresses before they&apos;re sent to it.
+          </li>
         </ul>
       </Section>
       <Section title="Your payment link">
@@ -116,7 +120,7 @@ export default function AnalyzerPrivacyPage() {
         </p>
       </Section>
       <p className="mt-10 text-sm text-muted">
-        This page covers the Trade Analyzer only. Last updated December 24, 2026.
+        This page covers the Trade Analyzer only. Last updated December 25, 2026.
       </p>
     </InfoPage>
   );
